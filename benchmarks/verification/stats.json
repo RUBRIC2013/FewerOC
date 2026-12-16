@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "benchmarks/verification/verify-stats.mjs",
+  "method": "Recomputed directly from benchmarks/data/{general,material}.json (provider-reported step_finish totals). Pooled = ratio of totals. CI = project-cluster bootstrap, 10,000 seeded draws.",
+  "combined": {
+    "episodes": 1120,
+    "totalTokens": 191382887,
+    "pluginErrors": 0,
+    "requests": 11090
+  },
+  "general": {
+    "episodes": 560,
+    "requests": 4800,
+    "baseTokens": 41938109,
+    "plugTokens": 29778395,
+    "totalTokens": 71716504,
+    "pooledSavingsPct": 28.99,
+    "ci95": {
+      "p025": 16.99,
+      "median": 28.77,
+      "p975": 35.68
+    },
+    "unweightedMeanCategorySavingsPct": 16.38,
+    "pairedVerified": {
+      "pairs": 262,
+      "baseTokens": 40649753,
+      "plugTokens": 28777523,
+      "savingsPct": 29.21,
+      "medianPairSavingsPct": 15.42
+    },
+    "completion": {
+      "baseVerified": 271,
+      "baseTotal": 280,
+      "plugVerified": 268,
+      "plugTotal": 280,
+      "baseDoneMarker": 274,
+      "plugDoneMarker": 267,
+      "pluginErrors": 0,
+      "nonzeroExit": 1
+    },
+    "means": {
+      "steps": {
+        "base": 8.78,
+        "plug": 8.37
+      },
+      "toolCalls": {
+        "base": 10.85,
+        "plug": 10.38
+      },
+      "wallMs": {
+        "base": 20686,
+        "plug": 19795
+      },
+      "outputTokens": {
+        "base": 1787,
+        "plug": 1446
+      },
+      "cacheReadTokens": {
+        "base": 132574,
+        "plug": 89998
+      }
+    },
+    "costUsdEst": {
+      "base": 0.9059,
+      "plug": 0.7013,
+      "savedPct": 22.58,
+      "perVerifiedSuccess": {
+        "base": 0.00334,
+        "plug": 0.00262
+      },
+      "priceBasis": "DeepInfra list prices recorded during validation (USD/1M): input 0.06, cache read 0.015, cache write 0.06, output 0.18; reasoning billed as output. ESTIMATES, not invoices."
+    },
+    "perCategory": {
+      "fresh": {
+        "episodes": 40,
+        "baseTokens": 495700,
+        "plugTokens": 465330,
+        "savingsPct": 6.13
+      },
+      "existing": {
+        "episodes": 40,
+        "baseTokens": 4994329,
+        "plugTokens": 2465214,
+        "savingsPct": 50.64
+      },
+      "logheavy": {
+        "episodes": 40,
+        "baseTokens": 1194378,
+        "plugTokens": 700219,
+        "savingsPct": 41.37
+      },
+      "polyglot": {
+        "episodes": 40,
+        "baseTokens": 1247098,
+        "plugTokens": 1288744,
+        "savingsPct": -3.34
+      },
+      "pyexisting": {
+        "episodes": 40,
+        "baseTokens": 806615,
+        "plugTokens": 838899,
+        "savingsPct": -4
+      },
+      "gocli": {
+        "episodes": 40,
+        "baseTokens": 951025,
+        "plugTokens": 751163,
+        "savingsPct": 21.02
+      },
+      "rustlib": {
+        "episodes": 40,
+        "baseTokens": 964238,
+        "plugTokens": 809481,
+        "savingsPct": 16.05
+      },
+      "jsonapi": {
+        "episodes": 40,
+        "baseTokens": 2013259,
+        "plugTokens": 1405847,
+        "savingsPct": 30.17
+      },
+      "docsheavy": {
+        "episodes": 40,
+        "baseTokens": 657209,
+        "plugTokens": 716034,
+        "savingsPct": -8.95
+      },
+      "monorepo": {
+        "episodes": 40,
+        "baseTokens": 870222,
+        "plugTokens": 1206889,
+        "savingsPct": -38.69
+      },
+      "greenfieldxl": {
+        "episodes": 40,
+        "baseTokens": 1711780,
+        "plugTokens": 1372297,
+        "savingsPct": 19.83
+      },
+      "longsession": {
+        "episodes": 40,
+        "baseTokens": 14765284,
+        "plugTokens": 10461167,
+        "savingsPct": 29.15
+      },
+      "greenfieldlarge": {
+        "episodes": 40,
+        "baseTokens": 2176941,
+        "plugTokens": 1425169,
+        "savingsPct": 34.53
+      },
+      "existinglong": {
+        "episodes": 40,
+        "baseTokens": 9090031,
+        "plugTokens": 5871942,
+        "savingsPct": 35.4
+      }
+    },
+    "notRecorded": [
+      "per-episode admission counts",
+      "per-episode recovery/expand counts",
+      "per-reducer savings attribution (only aggregate ablation evidence exists)"
+    ]
+  },
+  "material": {
+    "episodes": 560,
+    "requests": 6290,
+    "baseTokens": 72310451,
+    "plugTokens": 47355932,
+    "totalTokens": 119666383,
+    "pooledSavingsPct": 34.51,
+    "ci95": {
+      "p025": 25.87,
+      "median": 34.37,
+      "p975": 40.13
+    },
+    "unweightedMeanCategorySavingsPct": 23.66,
+    "pairedVerified": {
+      "pairs": 259,
+      "baseTokens": 70935634,
+      "plugTokens": 45279799,
+      "savingsPct": 36.17,
+      "medianPairSavingsPct": 28.22
+    },
+    "completion": {
+      "baseVerified": 267,
+      "baseTotal": 280,
+      "plugVerified": 268,
+      "plugTotal": 280,
+      "baseDoneMarker": 270,
+      "plugDoneMarker": 268,
+      "pluginErrors": 0,
+      "nonzeroExit": 4
+    },
+    "means": {
+      "steps": {
+        "base": 11.6,
+        "plug": 10.86
+      },
+      "toolCalls": {
+        "base": 13.89,
+        "plug": 13.28
+      },
+      "wallMs": {
+        "base": 38619,
+        "plug": 37881
+      },
+      "outputTokens": {
+        "base": 2529,
+        "plug": 3045
+      },
+      "cacheReadTokens": {
+        "base": 233682,
+        "plug": 144873
+      }
+    },
+    "costUsdEst": {
+      "base": 1.4792,
+      "plug": 1.1183,
+      "savedPct": 24.4,
+      "perVerifiedSuccess": {
+        "base": 0.00554,
+        "plug": 0.00417
+      },
+      "priceBasis": "DeepInfra list prices recorded during validation (USD/1M): input 0.06, cache read 0.015, cache write 0.06, output 0.18; reasoning billed as output. ESTIMATES, not invoices."
+    },
+    "perCategory": {
+      "fresh": {
+        "episodes": 40,
+        "baseTokens": 529988,
+        "plugTokens": 461606,
+        "savingsPct": 12.9
+      },
+      "existing": {
+        "episodes": 40,
+        "baseTokens": 5703130,
+        "plugTokens": 3277705,
+        "savingsPct": 42.53
+      },
+      "logheavy": {
+        "episodes": 40,
+        "baseTokens": 1112292,
+        "plugTokens": 797086,
+        "savingsPct": 28.34
+      },
+      "gocli": {
+        "episodes": 40,
+        "baseTokens": 856603,
+        "plugTokens": 760729,
+        "savingsPct": 11.19
+      },
+      "rustlib": {
+        "episodes": 40,
+        "baseTokens": 952989,
+        "plugTokens": 860755,
+        "savingsPct": 9.68
+      },
+      "jsonapi": {
+        "episodes": 40,
+        "baseTokens": 2073049,
+        "plugTokens": 1430423,
+        "savingsPct": 31
+      },
+      "greenfieldxl": {
+        "episodes": 40,
+        "baseTokens": 1497253,
+        "plugTokens": 2180364,
+        "savingsPct": -45.62
+      },
+      "longsession": {
+        "episodes": 40,
+        "baseTokens": 14658759,
+        "plugTokens": 10234334,
+        "savingsPct": 30.18
+      },
+      "greenfieldlarge": {
+        "episodes": 40,
+        "baseTokens": 1640628,
+        "plugTokens": 1273808,
+        "savingsPct": 22.36
+      },
+      "existinglong": {
+        "episodes": 40,
+        "baseTokens": 9352754,
+        "plugTokens": 5289569,
+        "savingsPct": 43.44
+      },
+      "existingphases": {
+        "episodes": 40,
+        "baseTokens": 11343602,
+        "plugTokens": 7692061,
+        "savingsPct": 32.19
+      },
+      "logheavy2": {
+        "episodes": 40,
+        "baseTokens": 3082428,
+        "plugTokens": 2350141,
+        "savingsPct": 23.76
+      },
+      "jsonapi2": {
+        "episodes": 40,
+        "baseTokens": 5109392,
+        "plugTokens": 2861377,
+        "savingsPct": 44
+      },
+      "longsession2": {
+        "episodes": 40,
+        "baseTokens": 14397584,
+        "plugTokens": 7885974,
+        "savingsPct": 45.23
+      }
+    },
+    "notRecorded": [
+      "per-episode admission counts",
+      "per-episode recovery/expand counts",
+      "per-reducer savings attribution (only aggregate ablation evidence exists)"
+    ]
+  },
+  "deterministic": {
+    "scenarios": 7,
+    "baseEstTokens": 3060657,
+    "plugEstTokens": 1209354,
+    "savingsPct": 60.49,
+    "baseBytes": 8749055,
+    "plugBytes": 3717183,
+    "bytesSavingsPct": 57.51,
+    "invariantViolations": 0,
+    "scenariosDetail": {
+      "existing-long (fix + inspect + refactor)": {
+        "turns": 13,
+        "admittedTurns": 12,
+        "baseEst": 855862,
+        "plugEst": 377726,
+        "savedEst": 478136,
+        "pctEst": 55.9,
+        "baseBytes": 2620807,
+        "plugBytes": 1168220,
+        "pctBytes": 55.4,
+        "naiveBase": 655202,
+        "naivePlug": 292055
+      },
+      "log-heavy (verbose suite x3)": {
+        "turns": 6,
+        "admittedTurns": 6,
+        "baseEst": 862675,
+        "plugEst": 114009,
+        "savedEst": 748666,
+        "pctEst": 86.8,
+        "baseBytes": 2556740,
+        "plugBytes": 386879,
+        "pctBytes": 84.9,
+        "naiveBase": 639185,
+        "naivePlug": 96720
+      },
+      "fresh scaffold (small files, short session)": {
+        "turns": 7,
+        "admittedTurns": 0,
+        "baseEst": 59059,
+        "plugEst": 59059,
+        "savedEst": 0,
+        "pctEst": 0,
+        "baseBytes": 238704,
+        "plugBytes": 238704,
+        "pctBytes": 0,
+        "naiveBase": 59676,
+        "naivePlug": 59676
+      },
+      "json-heavy (large uniform JSON results x3)": {
+        "turns": 5,
+        "admittedTurns": 5,
+        "baseEst": 974443,
+        "plugEst": 404174,
+        "savedEst": 570269,
+        "pctEst": 58.5,
+        "baseBytes": 2246264,
+        "plugBytes": 993101,
+        "pctBytes": 55.8,
+        "naiveBase": 561566,
+        "naivePlug": 248275
+      },
+      "polyglot repo (7 languages)": {
+        "turns": 11,
+        "admittedTurns": 4,
+        "baseEst": 181838,
+        "plugEst": 151122,
+        "savedEst": 30716,
+        "pctEst": 16.9,
+        "baseBytes": 632341,
+        "plugBytes": 546470,
+        "pctBytes": 13.6,
+        "naiveBase": 158085,
+        "naivePlug": 136618
+      },
+      "grep-heavy (broad symbol search x2)": {
+        "turns": 4,
+        "admittedTurns": 3,
+        "baseEst": 69282,
+        "plugEst": 53204,
+        "savedEst": 16078,
+        "pctEst": 23.2,
+        "baseBytes": 225698,
+        "plugBytes": 185150,
+        "pctBytes": 18,
+        "naiveBase": 56425,
+        "naivePlug": 46288
+      },
+      "docs research (large fetched prose x2)": {
+        "turns": 4,
+        "admittedTurns": 2,
+        "baseEst": 57498,
+        "plugEst": 50060,
+        "savedEst": 7438,
+        "pctEst": 12.9,
+        "baseBytes": 228501,
+        "plugBytes": 198659,
+        "pctBytes": 13.1,
+        "naiveBase": 57125,
+        "naivePlug": 49665
+      }
+    },
+    "estimatorNote": "Estimated with FewerOC's internal interval estimator and a bytes/4 cross-check; not provider-reported counts."
+  }
+}

@@ -1,0 +1,140 @@
+FEWEROC PROPRIETARY FREEWARE LICENSE
+
+FewerOC Proprietary Freeware — Free for personal and commercial use.
+
+This is the sole license governing the FewerOC runtime distribution. It is not
+an open-source license. The copyright holder reserves all rights not expressly
+granted below.
+
+A short license notice is embedded in the runtime file header. The full terms
+are provided as LICENSE.txt in the same release and linked from the project
+page, so no second runtime file is required to use the plugin.
+
+--------------------------------------------------------------------------------
+1. DEFINITIONS
+--------------------------------------------------------------------------------
+"Software" means the FewerOC runtime distribution file and the documentation
+distributed with it by the copyright holder.
+
+"You" means the individual or organization exercising rights under this license.
+
+--------------------------------------------------------------------------------
+2. GRANT OF USE
+--------------------------------------------------------------------------------
+Subject to the terms below, the copyright holder grants You a worldwide,
+royalty-free, non-exclusive, non-transferable license to:
+
+(a) install and use the Software, without payment, for personal, professional,
+    educational, and commercial purposes;
+(b) install the Software on any number of machines that You own or control, or
+    that are used by Your organization's personnel for its internal business;
+(c) copy the Software for ordinary backup, archival, internal deployment, and
+    internal distribution within Your organization, provided every copy is
+    accompanied by this license and remains subject to it;
+(d) modify the Software for Your own internal use, provided modified versions
+    are not distributed outside Your organization.
+
+No registration, account, activation, payment, telemetry, or online acceptance
+is required.
+
+--------------------------------------------------------------------------------
+3. RESTRICTIONS
+--------------------------------------------------------------------------------
+You may not, without prior written permission from the copyright holder:
+
+(a) sell, resell, rent, lease, or charge for the Software itself;
+(b) redistribute, publish, sublicense, or otherwise make the Software available
+    to third parties outside Your organization, including via package
+    registries, marketplaces, mirrors, or bundled downloads;
+(c) incorporate the Software, in whole or in substantial part, into another
+    product, plugin, or service that competes with or substitutes for the
+    Software;
+(d) distribute derivative works of the Software.
+
+--------------------------------------------------------------------------------
+4. REVERSE ENGINEERING; SECURITY RESEARCH; INTEROPERABILITY
+--------------------------------------------------------------------------------
+Nothing in this license restricts any activity that applicable law permits
+notwithstanding contractual restrictions, including lawful security research,
+vulnerability discovery and reporting, and interoperability work. Where such
+statutory rights exist, they are preserved.
+
+The Software is distributed as inspectable JavaScript. You are encouraged to
+read it for security review. This license does not grant a general right to
+reverse engineer the Software to create a competing product, except to the
+extent applicable law permits.
+
+--------------------------------------------------------------------------------
+5. USER DATA AND OUTPUTS
+--------------------------------------------------------------------------------
+The copyright holder claims no ownership of Your source code, prompts, projects,
+files, outputs, or other data processed by the Software. The Software operates
+locally inside Your OpenCode installation; see PRIVACY.md.
+
+--------------------------------------------------------------------------------
+6. BENCHMARKING, REVIEWS, AND CRITICISM
+--------------------------------------------------------------------------------
+You may benchmark, test, review, critique, and publish findings about the
+Software, favorable or unfavorable.
+
+The public benchmark data, methodology documents, and verification tooling
+distributed with FewerOC may be used, reproduced, and republished for
+independent verification, review, and commentary, provided the source is
+attributed. This permission covers those public materials only and grants no
+right to redistribute, sublicense, or incorporate the proprietary runtime
+implementation.
+
+Published results must not be materially misrepresented as originating from the
+copyright holder.
+
+--------------------------------------------------------------------------------
+7. GITHUB TERMS OF SERVICE
+--------------------------------------------------------------------------------
+If You access the Software or its repository through GitHub, GitHub's Terms of
+Service also apply to Your use of GitHub. Nothing in this license is intended to
+restrict permissions that GitHub's Terms of Service necessarily grant for
+content hosted on GitHub. Those permissions apply to GitHub-hosted content and
+do not expand the runtime rights granted in Sections 2 and 3.
+
+--------------------------------------------------------------------------------
+8. NO WARRANTY
+--------------------------------------------------------------------------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. THE COPYRIGHT
+HOLDER DOES NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE OR UNINTERRUPTED,
+OR THAT IT WILL BE COMPATIBLE WITH ANY PARTICULAR VERSION OF OPENCODE OR ANY
+MODEL PROVIDER.
+
+--------------------------------------------------------------------------------
+9. LIMITATION OF LIABILITY
+--------------------------------------------------------------------------------
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA, OR BUSINESS OPPORTUNITY, ARISING FROM
+OR RELATED TO THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGES. WHERE LIABILITY CANNOT BE EXCLUDED, IT IS LIMITED TO THE AMOUNT
+YOU PAID FOR THE SOFTWARE, WHICH IS ZERO.
+
+--------------------------------------------------------------------------------
+10. NO SUPPORT OR MAINTENANCE OBLIGATION
+--------------------------------------------------------------------------------
+This license does not promise support, maintenance, updates, compatibility, or
+future releases. Ordinary support is provided through GitHub Issues on the
+project repository, on a discretionary basis. Security reports are handled
+through GitHub private vulnerability reporting.
+
+--------------------------------------------------------------------------------
+11. TERMINATION
+--------------------------------------------------------------------------------
+This license terminates automatically if You materially breach it. On
+termination, You must stop using and delete all copies of the Software. Sections
+5 through 12 survive termination.
+
+--------------------------------------------------------------------------------
+12. GENERAL
+--------------------------------------------------------------------------------
+If any provision of this license is held unenforceable, the remaining provisions
+remain in effect. This license is the entire agreement concerning the Software
+and supersedes prior statements about its licensing. It is not legal advice and
+is not represented as legally certified.

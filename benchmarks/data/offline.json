@@ -1,0 +1,102 @@
+{
+  "scenarios": {
+    "existing-long (fix + inspect + refactor)": {
+      "turns": 13,
+      "admittedTurns": 12,
+      "baseEst": 855862,
+      "plugEst": 377726,
+      "savedEst": 478136,
+      "pctEst": 55.9,
+      "baseBytes": 2620807,
+      "plugBytes": 1168220,
+      "pctBytes": 55.4,
+      "naiveBase": 655202,
+      "naivePlug": 292055
+    },
+    "log-heavy (verbose suite x3)": {
+      "turns": 6,
+      "admittedTurns": 6,
+      "baseEst": 862675,
+      "plugEst": 114009,
+      "savedEst": 748666,
+      "pctEst": 86.8,
+      "baseBytes": 2556740,
+      "plugBytes": 386879,
+      "pctBytes": 84.9,
+      "naiveBase": 639185,
+      "naivePlug": 96720
+    },
+    "fresh scaffold (small files, short session)": {
+      "turns": 7,
+      "admittedTurns": 0,
+      "baseEst": 59059,
+      "plugEst": 59059,
+      "savedEst": 0,
+      "pctEst": 0,
+      "baseBytes": 238704,
+      "plugBytes": 238704,
+      "pctBytes": 0,
+      "naiveBase": 59676,
+      "naivePlug": 59676
+    },
+    "json-heavy (large uniform JSON results x3)": {
+      "turns": 5,
+      "admittedTurns": 5,
+      "baseEst": 974443,
+      "plugEst": 404174,
+      "savedEst": 570269,
+      "pctEst": 58.5,
+      "baseBytes": 2246264,
+      "plugBytes": 993101,
+      "pctBytes": 55.8,
+      "naiveBase": 561566,
+      "naivePlug": 248275
+    },
+    "polyglot repo (7 languages)": {
+      "turns": 11,
+      "admittedTurns": 4,
+      "baseEst": 181838,
+      "plugEst": 151122,
+      "savedEst": 30716,
+      "pctEst": 16.9,
+      "baseBytes": 632341,
+      "plugBytes": 546470,
+      "pctBytes": 13.6,
+      "naiveBase": 158085,
+      "naivePlug": 136618
+    },
+    "grep-heavy (broad symbol search x2)": {
+      "turns": 4,
+      "admittedTurns": 3,
+      "baseEst": 69282,
+      "plugEst": 53204,
+      "savedEst": 16078,
+      "pctEst": 23.2,
+      "baseBytes": 225698,
+      "plugBytes": 185150,
+      "pctBytes": 18,
+      "naiveBase": 56425,
+      "naivePlug": 46288
+    },
+    "docs research (large fetched prose x2)": {
+      "turns": 4,
+      "admittedTurns": 2,
+      "baseEst": 57498,
+      "plugEst": 50060,
+      "savedEst": 7438,
+      "pctEst": 12.9,
+      "baseBytes": 228501,
+      "plugBytes": 198659,
+      "pctBytes": 13.1,
+      "naiveBase": 57125,
+      "naivePlug": 49665
+    }
+  },
+  "total": {
+    "baseEst": 3060657,
+    "plugEst": 1209354,
+    "baseBytes": 8749055,
+    "plugBytes": 3717183
+  },
+  "violations": 0
+}

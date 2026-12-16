@@ -1,0 +1,68 @@
+{
+  "product": "FewerOC",
+  "category": "Automated token-economy engine for OpenCode",
+  "version": "1.5.0",
+  "releaseDate": "2026-12-16",
+  "distributionModel": "Proprietary freeware",
+  "license": "FewerOC Proprietary Freeware License (see LICENSE.txt); sole license, no prior public grant",
+  "artifact": {
+    "file": "feweroc.js",
+    "sizeBytes": 78241,
+    "sha256": "67F52EE5C8498777E8F019A5CF581FCAC0538912615C81BF0A9B255DA10AFF5C",
+    "format": "ESM JavaScript, single file",
+    "runtimeImports": ["node:fs/promises", "node:path", "node:crypto"],
+    "minified": false,
+    "sourceMaps": false
+  },
+  "buildProvenance": {
+    "historicalEvidenceBuild": {
+      "version": "1.3.2",
+      "sha256": "B20F39155F5909BF491147CCAADC5BAFED0C6C9DBFF1B8B11FBC5787FA178673",
+      "note": "All 1,120 live benchmark episodes were collected on this build. The subsequent packaging candidate was byte-identical to it and was not publicly released."
+    },
+    "finalArtifactChanges": [
+      "Recovery artifacts bound to host session and project; cross-session/project recovery denied",
+      "Aggregate in-memory accounting (4,000,000 chars / 200 artifacts / 1,000,000 chars per artifact)",
+      "Durable retention bounded (200 entries, 7-day TTL, deletion when host supports it)",
+      "Changed workspace files are never labeled or served as the exact original",
+      "Canonical path containment and symlink/junction resolution for the read fallback",
+      "Removed obsolete legacy command aliases"
+    ],
+    "verificationOnFinalArtifact": {
+      "unitIntegrationTests": "58/58 pass",
+      "deterministicBenchmark": { "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
+      "behaviorComparison": "Identical request sequences: 5 of 7 scenarios byte-identical in estimated tokens; 2 differ by 1 and 3 estimated tokens (estimator rounding). No optimization-behavior change.",
+      "soak": { "sessions": 3, "turnsPerSession": 110, "requests": 330, "admissions": 240, "authorizedRecoveries": 22, "crossSessionDenials": 30, "exceptions": 0, "routeMsAvg": 26.64, "routeMsMax": 51.1, "heapGrowthMB": 2.7 },
+      "artifactBlackBoxTest": "pass",
+      "cleanProfileInstallDrill": "pass"
+    },
+    "liveEvidenceStatus": "Historical live results were not re-run on 1.5.0. Performance claims identify the historical build and workload; final-artifact verification covers deterministic behavior, security regressions, soak, and smoke."
+  },
+  "validatedEnvironment": {
+    "opencode": "2.5.1 (desktop/CLI, --standalone)",
+    "operatingSystem": "Windows 11",
+    "model": "deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731",
+    "provider": "DeepInfra"
+  },
+  "evidence": {
+    "liveEpisodes": 1120,
+    "tokensMeasured": 191382887,
+    "materialSuite": { "episodes": 560, "pooledSavingsPct": 34.51, "ci95": [25.87, 40.13] },
+    "generalSuite": { "episodes": 560, "pooledSavingsPct": 28.99, "ci95": [16.99, 35.68] },
+    "deterministicBenchmark": { "scenarios": 10, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
+    "unitTests": 58,
+    "pluginErrors": 0
+  },
+  "build": {
+    "command": "npm run build:dist",
+    "source": "private TypeScript tree (not published)",
+    "reproducibility": "Deterministic esbuild bundle from pinned dev dependencies."
+  },
+  "legal": {
+    "legalReview": "Not performed; no legal certification is claimed.",
+    "license": "FewerOC Proprietary Freeware License (LICENSE.txt)"
+  }
+}
+
+
+
