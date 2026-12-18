@@ -1,14 +1,14 @@
 {
   "product": "FewerOC",
   "category": "Automated token-economy engine for OpenCode",
-  "version": "1.5.0",
-  "releaseDate": "2026-12-16",
+  "version": "1.5.1",
+  "releaseDate": "2026-12-17",
   "distributionModel": "Proprietary freeware",
   "license": "FewerOC Proprietary Freeware License (see LICENSE.txt); sole license, no prior public grant",
   "artifact": {
     "file": "feweroc.js",
-    "sizeBytes": 78241,
-    "sha256": "67F52EE5C8498777E8F019A5CF581FCAC0538912615C81BF0A9B255DA10AFF5C",
+    "sizeBytes": 78246,
+    "sha256": "F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81",
     "format": "ESM JavaScript, single file",
     "runtimeImports": ["node:fs/promises", "node:path", "node:crypto"],
     "minified": false,
@@ -18,40 +18,57 @@
     "historicalEvidenceBuild": {
       "version": "1.3.2",
       "sha256": "B20F39155F5909BF491147CCAADC5BAFED0C6C9DBFF1B8B11FBC5787FA178673",
-      "note": "All 1,120 live benchmark episodes were collected on this build. The subsequent packaging candidate was byte-identical to it and was not publicly released."
+      "note": "Earlier 1,120-episode evidence; retained for provenance only, not used for the v1.5.1 headline."
     },
     "finalArtifactChanges": [
-      "Recovery artifacts bound to host session and project; cross-session/project recovery denied",
-      "Aggregate in-memory accounting (4,000,000 chars / 200 artifacts / 1,000,000 chars per artifact)",
-      "Durable retention bounded (200 entries, 7-day TTL, deletion when host supports it)",
-      "Changed workspace files are never labeled or served as the exact original",
-      "Canonical path containment and symlink/junction resolution for the read fallback",
-      "Removed obsolete legacy command aliases"
+      "v1.5.0: recovery authorization bound to host session and project; aggregate memory limits; durable retention bounds; path containment; fidelity fixes",
+      "v1.5.1: version/banner and validation release only; no optimization-logic changes",
+      "Embedded license notice in artifact header"
     ],
     "verificationOnFinalArtifact": {
       "unitIntegrationTests": "58/58 pass",
-      "deterministicBenchmark": { "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
-      "behaviorComparison": "Identical request sequences: 5 of 7 scenarios byte-identical in estimated tokens; 2 differ by 1 and 3 estimated tokens (estimator rounding). No optimization-behavior change.",
+      "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
+      "behaviorComparison": "Identical request sequences: 5 of 7 scenarios identical in estimated tokens; 2 differ by 1 and 3 estimated tokens (estimator rounding). No optimization-behavior change.",
       "soak": { "sessions": 3, "turnsPerSession": 110, "requests": 330, "admissions": 240, "authorizedRecoveries": 22, "crossSessionDenials": 30, "exceptions": 0, "routeMsAvg": 26.64, "routeMsMax": 51.1, "heapGrowthMB": 2.7 },
       "artifactBlackBoxTest": "pass",
       "cleanProfileInstallDrill": "pass"
-    },
-    "liveEvidenceStatus": "Historical live results were not re-run on 1.5.0. Performance claims identify the historical build and workload; final-artifact verification covers deterministic behavior, security regressions, soak, and smoke."
+    }
   },
   "validatedEnvironment": {
     "opencode": "2.5.1 (desktop/CLI, --standalone)",
     "operatingSystem": "Windows 11",
-    "model": "deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731",
-    "provider": "DeepInfra"
+    "provider": "DeepInfra",
+    "models": ["deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731", "deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning"]
   },
   "evidence": {
-    "liveEpisodes": 1120,
-    "tokensMeasured": 191382887,
-    "materialSuite": { "episodes": 560, "pooledSavingsPct": 34.51, "ci95": [25.87, 40.13] },
-    "generalSuite": { "episodes": 560, "pooledSavingsPct": 28.99, "ci95": [16.99, 35.68] },
-    "deterministicBenchmark": { "scenarios": 10, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
-    "unitTests": 58,
-    "pluginErrors": 0
+    "liveEpisodes": 2240,
+    "tokensMeasured": 813202056,
+    "baseTokens": 505956460,
+    "pluginTokens": 307245596,
+    "tokensSaved": 198710864,
+    "pooledSavingsPct": 39.27,
+    "pooledCi95": [29.952, 45.402],
+    "verified": { "base": "1068/1120", "plugin": "1056/1120", "completionDiffPP": -1.07 },
+    "pairedCompletion": { "bothVerified": 1019, "baseOnly": 49, "pluginOnly": 37, "neitherVerified": 15 },
+    "pluginErrors": 0,
+    "costUsdEst": { "base": 17.1443, "plugin": 11.3111, "savedPct": 34.02, "perSuccessfulBase": 0.01605, "perSuccessfulPlugin": 0.01071, "perSuccessfulSavedPct": 33.27 },
+    "executionTimeMs": { "medianBase": 14672, "medianPlugin": 14708, "medianChangePct": 0.25, "meanBase": 29815, "meanPlugin": 32367, "meanChangePct": 8.56 },
+    "functionalVerification": "Each episode underwent functional verification (project tests or injected greenfield acceptance tests); not every episode passed.",
+    "incidentEvidence": "benchmarks/data/v151/incident/ (Nemotron material sets 3-4 credit-exhaustion interruption; interrupted batches replaced, not trimmed; no episodes excluded from the final retained matrix)",
+    "suites": {
+      "deepseek": {
+        "material": { "episodes": 560, "baseTokens": 69406041, "pluginTokens": 48823969, "pooledSavingsPct": 29.65, "ci95": [22.515, 33.646], "medianPairSavingsPct": 19.9 },
+        "general": { "episodes": 560, "baseTokens": 41984295, "pluginTokens": 30001197, "pooledSavingsPct": 28.54, "ci95": [12.421, 37.009], "medianPairSavingsPct": 10.36 },
+        "combined": { "episodes": 1120, "baseTokens": 111390336, "pluginTokens": 78825166, "pooledSavingsPct": 29.24, "ci95": [21.627, 33.429] }
+      },
+      "nemotron": {
+        "material": { "episodes": 560, "baseTokens": 249621582, "pluginTokens": 135731334, "pooledSavingsPct": 45.63, "ci95": [28.716, 51.237], "medianPairSavingsPct": 44.35 },
+        "general": { "episodes": 560, "baseTokens": 144944542, "pluginTokens": 92689096, "pooledSavingsPct": 36.05, "ci95": [10.256, 47.013], "medianPairSavingsPct": 16.83 },
+        "combined": { "episodes": 1120, "baseTokens": 394566124, "pluginTokens": 228420430, "pooledSavingsPct": 42.11, "ci95": [24.928, 49.352] }
+      }
+    },
+    "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209354, "capturedBytesBase": 8749055, "capturedBytesPlugin": 3717183, "capturedBytesReductionPct": 57.51, "replayBytesReductionPct": 57.6 },
+    "unitTests": 58
   },
   "build": {
     "command": "npm run build:dist",
@@ -63,6 +80,3 @@
     "license": "FewerOC Proprietary Freeware License (LICENSE.txt)"
   }
 }
-
-
-

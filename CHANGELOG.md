@@ -1,25 +1,67 @@
 # Changelog
 
+## 1.5.1 — validation and documentation release
+
+- No optimization-logic changes; version/banner and embedded license notice
+  updated, plus validation, evidence, and documentation release.
+- Full two-model matrix on v1.5.1: DeepSeek V4 Flash and Nemotron 3.5 Lightning,
+  material and general suites, four sets each (2,240 episodes).
+- Public reproducibility pack: fixture generator, exact prompts, sanitized A/B
+  harness, acceptance tests, captured deterministic requests, black-box replay,
+  and statistical verifier.
+- Documentation corrected to 7 deterministic scenarios (the actual published
+  fixture count) and refreshed with the v1.5.1 evidence, including paired
+  completion outcomes and median/mean execution times.
+- Public verifier corrected to match paired records by project + repetition +
+  set tag, and extended to report the all-tests pooled result and 56-cluster CI.
+  Cost totals recomputed from unrounded raw records ($17.1443 → $11.3111,
+  34.02%; $0.01605 → $0.01071 per verified success, 33.27%).
+- Technical boundaries documented precisely: JSON compaction is not universally
+  lossless; recovery handles apply only to handle-bearing omission views;
+  superseded folds do not verify the later read succeeded; non-handle reductions
+  (ANSI/progress stripping, repetition/pattern culling, JSON compaction) are not
+  expand-recoverable; retention/read-index semantics, cooperative deadline,
+  status-command token use, shared suspension state, tiny-session exceptions, and
+  no explicit prompt-cache guarantee are disclosed.
+- Incident evidence for the Nemotron material credit-exhaustion rerun published
+  under `benchmarks/data/v151/incident/`; interrupted batches were replaced, not
+  trimmed.
+- Competitive scope stated explicitly: native-OpenCode comparisons only; no
+  superiority claim.
+
 ## 1.5.0 — security hardening and distribution candidate
 
-- Recovery authorization: artifacts bound to host session and project; cross-session and cross-project recovery denied.
-- Recovery fidelity: changed workspace files are never labeled or served as the exact original; unavailable originals reported explicitly.
-- Memory: aggregate accounting (4,000,000 chars / 200 artifacts / 1,000,000 chars per artifact) with oldest-first eviction.
-- Durable retention: 200-entry index, 7-day TTL, deletion when host storage supports it.
-- Path safety: canonical containment, symlink/junction resolution, absolute-path rejection, size caps.
+- Recovery authorization: artifacts bound to host session and project;
+  cross-session and cross-project recovery denied.
+- Recovery fidelity: changed workspace files are never labeled or served as the
+  exact original; unavailable originals reported explicitly.
+- Memory: aggregate accounting (4,000,000 chars / 200 artifacts / 1,000,000
+  chars per artifact) with oldest-first eviction.
+- Durable retention: 200-entry index, 7-day TTL, deletion when host storage
+  supports it; reads verify authorization, expiry, and digest.
+- Path safety: canonical containment, symlink/junction resolution,
+  absolute-path rejection, size caps.
 - Removed obsolete legacy command aliases.
-- 58/58 tests; deterministic benchmark 60.49%, 0 observed request-growth violations; soak and artifact tests pass.
+- 58/58 tests; deterministic benchmark 60.49%, 0 observed request-growth
+  violations; soak and artifact tests pass.
 - Artifact changed; historical live evidence identifies the v1.3.2 build.
 
 ## 1.3.2 — working-set protection
 
-- Reads of files named by the user, and reads of files later edited without a subsequent full re-read, are never omitted.
-- Superseded folds require a later full-file read of the same path.
-- Tests passed at that build; deterministic benchmark −60.5%, 0 observed request-growth violations.
+- Reads of files named by the user, and reads of files later edited without a
+  subsequent full re-read, are protected from read-reducer omission (fold or
+  skeleton). Duplicate/subset pointers and JSON compaction can still apply.
+- Superseded folds require a later full-file read call of the same path (the
+  check does not verify that the later read succeeded).
+- Tests passed at that build; deterministic benchmark −60.5%, 0 observed
+  request-growth violations.
 
 ## 1.3.1 — whole-task hardening
 
-- Tiny-session guard: below 8 tool results, only lossless encodings and byte-identical deduplication; no tool pruning.
+- Tiny-session guard: below 8 tool results, only JSON compaction, byte-identical
+  duplicate/subset pointers at ≥1,024 estimated tokens, and large shell-result
+  views at ≥4,000 estimated tokens; no tool pruning, skeletons, prose, or
+  superseded-read folds.
 - Risk-adjusted admission floor for omission-bearing requests.
 
 ## 1.3.0 — rename to FewerOC
@@ -31,7 +73,8 @@
 
 - Removed the debug-log writer from shipped code.
 - Recovery schema reduced to 214 estimated tokens.
-- Tiny-session suspension rules; deferred catalog pruning; diagnostic retention fixes.
+- Tiny-session suspension rules; deferred catalog pruning; diagnostic retention
+  fixes.
 
 ## Earlier versions
 

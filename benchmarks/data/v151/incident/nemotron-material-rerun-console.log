@@ -1,0 +1,16 @@
+
+=== material-nemotron-set3 ===
+existingphases (n=5): base mean=2699470 median=2749024 | plug mean=1130537 median=878069 | mean delta=-1568933 (58.1%) | steps base=27/36/51/34/20 plug=53/27/26/34/33 | verified 5/5 vs 5/5 | done 5/5 vs 5/5
+logheavy2 (n=5): base mean=634423 median=682600 | plug mean=293665 median=259841 | mean delta=-340758 (53.7%) | steps base=20/28/10/32/29 plug=21/25/28/36/22 | verified 4/5 vs 5/5 | done 4/5 vs 4/5
+jsonapi2 (n=5): base mean=546756 median=465604 | plug mean=338766 median=288337 | mean delta=-207991 (38.0%) | steps base=13/31/21/17/12 plug=34/27/22/17/15 | verified 5/5 vs 5/5 | done 5/5 vs 5/5
+longsession2 (n=5): base mean=1824320 median=1613833 | plug mean=1047587 median=955266 | mean delta=-776733 (42.6%) | steps base=25/21/29/24/28 plug=28/32/36/20/32 | verified 5/5 vs 5/5 | done 5/5 vs 5/5
+material-nemotron-set3 OK base=66490884 plug=35280144 verified=67/64 exits=5
+
+=== material-nemotron-set4 ===
+existingphases (n=5): base mean=2465349 median=2314025 | plug mean=1009806 median=1018540 | mean delta=-1455543 (59.0%) | steps base=28/34/27/36/27 plug=27/32/38/24/19 | verified 5/5 vs 5/5 | done 5/5 vs 5/5
+logheavy2 (n=5): base mean=721865 median=639017 | plug mean=292477 median=295069 | mean delta=-429388 (59.5%) | steps base=23/31/27/24/27 plug=16/33/36/23/25 | verified 5/5 vs 5/5 | done 3/5 vs 5/5
+jsonapi2 (n=5): base mean=470460 median=441488 | plug mean=414051 median=257632 | mean delta=-56409 (12.0%) | steps base=20/13/17/16/16 plug=12/30/17/19/30 | verified 5/5 vs 5/5 | done 5/5 vs 5/5
+longsession2 (n=5): base mean=1840632 median=1630172 | plug mean=735187 median=926740 | mean delta=-1105445 (60.1%) | steps base=23/28/29/34/29 plug=2/21/37/28/20 | verified 5/5 vs 4/5 | done 5/5 vs 4/5
+material-nemotron-set4 OK base=63789311 plug=35340817 verified=65/62 exits=2
+
+nemotron: material sets 3,4 complete and validated

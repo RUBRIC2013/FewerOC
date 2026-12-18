@@ -1,6 +1,8 @@
-# Per-category results
+# Per-category results (historical v1.3.2 evidence)
 
-Recomputed from raw episode records by erification/verify-stats.mjs.
+For the v1.5.1 two-model results, see [RESULTS-v151.md](RESULTS-v151.md).
+
+Recomputed from raw episode records by verification/verify-stats.mjs.
 Pooled savings per category = 1 - (sum plug tokens / sum base tokens), all 4 batches, 40 episodes per category per arm.
 
 ## Material-rich suite

@@ -1,0 +1,74 @@
+{
+  "note": "Serialized JSON bytes, not provider tokens. Captured requests are in offline-requests.json.",
+  "plugin": "../feweroc.js",
+  "total": {
+    "before": 8733255,
+    "after": 3701383,
+    "byteReductionPct": 57.6
+  },
+  "scenarios": {
+    "existing-long (fix + inspect + refactor)": {
+      "turns": 13,
+      "changedTurns": 12,
+      "byteGrowthTurns": 0,
+      "handles": 32,
+      "bytesBefore": 2616699,
+      "bytesAfter": 1164112,
+      "byteReductionPct": 55.5
+    },
+    "log-heavy (verbose suite x3)": {
+      "turns": 6,
+      "changedTurns": 6,
+      "byteGrowthTurns": 0,
+      "handles": 3,
+      "bytesBefore": 2554844,
+      "bytesAfter": 384983,
+      "byteReductionPct": 84.9
+    },
+    "fresh scaffold (small files, short session)": {
+      "turns": 7,
+      "changedTurns": 0,
+      "byteGrowthTurns": 0,
+      "handles": 0,
+      "bytesBefore": 236492,
+      "bytesAfter": 236492,
+      "byteReductionPct": 0
+    },
+    "json-heavy (large uniform JSON results x3)": {
+      "turns": 5,
+      "changedTurns": 5,
+      "byteGrowthTurns": 0,
+      "handles": 3,
+      "bytesBefore": 2244684,
+      "bytesAfter": 991521,
+      "byteReductionPct": 55.8
+    },
+    "polyglot repo (7 languages)": {
+      "turns": 11,
+      "changedTurns": 4,
+      "byteGrowthTurns": 0,
+      "handles": 16,
+      "bytesBefore": 628865,
+      "bytesAfter": 542994,
+      "byteReductionPct": 13.7
+    },
+    "grep-heavy (broad symbol search x2)": {
+      "turns": 4,
+      "changedTurns": 3,
+      "byteGrowthTurns": 0,
+      "handles": 4,
+      "bytesBefore": 224434,
+      "bytesAfter": 183886,
+      "byteReductionPct": 18.1
+    },
+    "docs research (large fetched prose x2)": {
+      "turns": 4,
+      "changedTurns": 2,
+      "byteGrowthTurns": 0,
+      "handles": 2,
+      "bytesBefore": 227237,
+      "bytesAfter": 197395,
+      "byteReductionPct": 13.1
+    }
+  }
+}

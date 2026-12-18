@@ -1,0 +1,1112 @@
+{
+  "generatedBy": "benchmarks/verification/verify-v151.mjs",
+  "models": {
+    "deepseek": {
+      "model": "deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "suites": {
+        "material": {
+          "episodes": 560,
+          "baseTokens": 69406041,
+          "plugTokens": 48823969,
+          "tokensSaved": 20582072,
+          "pooledSavingsPct": 29.65,
+          "ci95": {
+            "clusters": 14,
+            "p025": 22.515,
+            "median": 29.505,
+            "p975": 33.646
+          },
+          "unweightedMeanCategorySavingsPct": 20.24,
+          "verifiedPairs": 256,
+          "verifiedPairSavingsPct": 28.37,
+          "medianPairSavingsPct": 19.9,
+          "pairedCompletion": {
+            "bothVerified": 256,
+            "baseOnly": 12,
+            "pluginOnly": 8,
+            "neitherVerified": 4
+          },
+          "completion": {
+            "baseVerified": 268,
+            "baseTotal": 280,
+            "plugVerified": 264,
+            "plugTotal": 280,
+            "pluginErrors": 0,
+            "nonzeroExit": 4
+          },
+          "means": {
+            "stepsBase": 11.21,
+            "stepsPlug": 11.26,
+            "wallMsBase": 25453,
+            "wallMsPlug": 27235,
+            "medianWallMsBase": 17422,
+            "medianWallMsPlug": 17587
+          },
+          "costUsdEst": {
+            "base": 1.4318,
+            "plug": 1.1199,
+            "savedPct": 21.79,
+            "perVerifiedSuccess": {
+              "base": 0.00534,
+              "plug": 0.00424,
+              "savedPct": 20.6
+            }
+          },
+          "perCategory": {
+            "fresh": {
+              "baseTokens": 479083,
+              "plugTokens": 519201,
+              "savingsPct": -8.37
+            },
+            "existing": {
+              "baseTokens": 4465078,
+              "plugTokens": 3839603,
+              "savingsPct": 14.01
+            },
+            "logheavy": {
+              "baseTokens": 1253751,
+              "plugTokens": 881442,
+              "savingsPct": 29.7
+            },
+            "gocli": {
+              "baseTokens": 866183,
+              "plugTokens": 870261,
+              "savingsPct": -0.47
+            },
+            "rustlib": {
+              "baseTokens": 990802,
+              "plugTokens": 965685,
+              "savingsPct": 2.54
+            },
+            "jsonapi": {
+              "baseTokens": 2120556,
+              "plugTokens": 1512362,
+              "savingsPct": 28.68
+            },
+            "greenfieldxl": {
+              "baseTokens": 2246507,
+              "plugTokens": 1610124,
+              "savingsPct": 28.33
+            },
+            "longsession": {
+              "baseTokens": 15320669,
+              "plugTokens": 11184389,
+              "savingsPct": 27
+            },
+            "greenfieldlarge": {
+              "baseTokens": 1429075,
+              "plugTokens": 1463343,
+              "savingsPct": -2.4
+            },
+            "existinglong": {
+              "baseTokens": 8803541,
+              "plugTokens": 5476785,
+              "savingsPct": 37.79
+            },
+            "existingphases": {
+              "baseTokens": 12205941,
+              "plugTokens": 7644967,
+              "savingsPct": 37.37
+            },
+            "logheavy2": {
+              "baseTokens": 2494927,
+              "plugTokens": 1999025,
+              "savingsPct": 19.88
+            },
+            "jsonapi2": {
+              "baseTokens": 4748629,
+              "plugTokens": 3157350,
+              "savingsPct": 33.51
+            },
+            "longsession2": {
+              "baseTokens": 11981299,
+              "plugTokens": 7699432,
+              "savingsPct": 35.74
+            }
+          }
+        },
+        "general": {
+          "episodes": 560,
+          "baseTokens": 41984295,
+          "plugTokens": 30001197,
+          "tokensSaved": 11983098,
+          "pooledSavingsPct": 28.54,
+          "ci95": {
+            "clusters": 14,
+            "p025": 12.421,
+            "median": 28.357,
+            "p975": 37.009
+          },
+          "unweightedMeanCategorySavingsPct": 12.21,
+          "verifiedPairs": 262,
+          "verifiedPairSavingsPct": 28.54,
+          "medianPairSavingsPct": 10.36,
+          "pairedCompletion": {
+            "bothVerified": 262,
+            "baseOnly": 10,
+            "pluginOnly": 7,
+            "neitherVerified": 1
+          },
+          "completion": {
+            "baseVerified": 272,
+            "baseTotal": 280,
+            "plugVerified": 269,
+            "plugTotal": 280,
+            "pluginErrors": 0,
+            "nonzeroExit": 1
+          },
+          "means": {
+            "stepsBase": 8.4,
+            "stepsPlug": 8.31,
+            "wallMsBase": 17800,
+            "wallMsPlug": 20471,
+            "medianWallMsBase": 10309,
+            "medianWallMsPlug": 10562
+          },
+          "costUsdEst": {
+            "base": 0.916,
+            "plug": 0.7307,
+            "savedPct": 20.23,
+            "perVerifiedSuccess": {
+              "base": 0.00337,
+              "plug": 0.00272,
+              "savedPct": 19.34
+            }
+          },
+          "perCategory": {
+            "fresh": {
+              "baseTokens": 459900,
+              "plugTokens": 467220,
+              "savingsPct": -1.59
+            },
+            "existing": {
+              "baseTokens": 5590422,
+              "plugTokens": 2686784,
+              "savingsPct": 51.94
+            },
+            "logheavy": {
+              "baseTokens": 1586579,
+              "plugTokens": 747297,
+              "savingsPct": 52.9
+            },
+            "polyglot": {
+              "baseTokens": 1066735,
+              "plugTokens": 1075786,
+              "savingsPct": -0.85
+            },
+            "pyexisting": {
+              "baseTokens": 894022,
+              "plugTokens": 904969,
+              "savingsPct": -1.22
+            },
+            "gocli": {
+              "baseTokens": 844257,
+              "plugTokens": 867549,
+              "savingsPct": -2.76
+            },
+            "rustlib": {
+              "baseTokens": 824364,
+              "plugTokens": 988154,
+              "savingsPct": -19.87
+            },
+            "jsonapi": {
+              "baseTokens": 2044562,
+              "plugTokens": 1449986,
+              "savingsPct": 29.08
+            },
+            "docsheavy": {
+              "baseTokens": 759477,
+              "plugTokens": 680365,
+              "savingsPct": 10.42
+            },
+            "monorepo": {
+              "baseTokens": 854335,
+              "plugTokens": 916705,
+              "savingsPct": -7.3
+            },
+            "greenfieldxl": {
+              "baseTokens": 1863271,
+              "plugTokens": 1912093,
+              "savingsPct": -2.62
+            },
+            "longsession": {
+              "baseTokens": 14684746,
+              "plugTokens": 10405237,
+              "savingsPct": 29.14
+            },
+            "greenfieldlarge": {
+              "baseTokens": 1320884,
+              "plugTokens": 1407508,
+              "savingsPct": -6.56
+            },
+            "existinglong": {
+              "baseTokens": 9190741,
+              "plugTokens": 5491544,
+              "savingsPct": 40.25
+            }
+          }
+        }
+      },
+      "combined": {
+        "episodes": 1120,
+        "baseTokens": 111390336,
+        "plugTokens": 78825166,
+        "tokensSaved": 32565170,
+        "pooledSavingsPct": 29.24,
+        "ci95": {
+          "clusters": 18,
+          "p025": 21.627,
+          "median": 28.848,
+          "p975": 33.429
+        },
+        "unweightedMeanCategorySavingsPct": 16.49,
+        "verifiedPairs": 518,
+        "verifiedPairSavingsPct": 28.43,
+        "medianPairSavingsPct": 17.35,
+        "pairedCompletion": {
+          "bothVerified": 518,
+          "baseOnly": 22,
+          "pluginOnly": 15,
+          "neitherVerified": 5
+        },
+        "completion": {
+          "baseVerified": 540,
+          "baseTotal": 560,
+          "plugVerified": 533,
+          "plugTotal": 560,
+          "pluginErrors": 0,
+          "nonzeroExit": 5
+        },
+        "means": {
+          "stepsBase": 9.8,
+          "stepsPlug": 9.78,
+          "wallMsBase": 21627,
+          "wallMsPlug": 23853,
+          "medianWallMsBase": 13065,
+          "medianWallMsPlug": 13364
+        },
+        "costUsdEst": {
+          "base": 2.3479,
+          "plug": 1.8506,
+          "savedPct": 21.18,
+          "perVerifiedSuccess": {
+            "base": 0.00435,
+            "plug": 0.00347,
+            "savedPct": 20.14
+          }
+        },
+        "perCategory": {
+          "fresh": {
+            "baseTokens": 938983,
+            "plugTokens": 986421,
+            "savingsPct": -5.05
+          },
+          "existing": {
+            "baseTokens": 10055500,
+            "plugTokens": 6526387,
+            "savingsPct": 35.1
+          },
+          "logheavy": {
+            "baseTokens": 2840330,
+            "plugTokens": 1628739,
+            "savingsPct": 42.66
+          },
+          "gocli": {
+            "baseTokens": 1710440,
+            "plugTokens": 1737810,
+            "savingsPct": -1.6
+          },
+          "rustlib": {
+            "baseTokens": 1815166,
+            "plugTokens": 1953839,
+            "savingsPct": -7.64
+          },
+          "jsonapi": {
+            "baseTokens": 4165118,
+            "plugTokens": 2962348,
+            "savingsPct": 28.88
+          },
+          "greenfieldxl": {
+            "baseTokens": 4109778,
+            "plugTokens": 3522217,
+            "savingsPct": 14.3
+          },
+          "longsession": {
+            "baseTokens": 30005415,
+            "plugTokens": 21589626,
+            "savingsPct": 28.05
+          },
+          "greenfieldlarge": {
+            "baseTokens": 2749959,
+            "plugTokens": 2870851,
+            "savingsPct": -4.4
+          },
+          "existinglong": {
+            "baseTokens": 17994282,
+            "plugTokens": 10968329,
+            "savingsPct": 39.05
+          },
+          "existingphases": {
+            "baseTokens": 12205941,
+            "plugTokens": 7644967,
+            "savingsPct": 37.37
+          },
+          "logheavy2": {
+            "baseTokens": 2494927,
+            "plugTokens": 1999025,
+            "savingsPct": 19.88
+          },
+          "jsonapi2": {
+            "baseTokens": 4748629,
+            "plugTokens": 3157350,
+            "savingsPct": 33.51
+          },
+          "longsession2": {
+            "baseTokens": 11981299,
+            "plugTokens": 7699432,
+            "savingsPct": 35.74
+          },
+          "polyglot": {
+            "baseTokens": 1066735,
+            "plugTokens": 1075786,
+            "savingsPct": -0.85
+          },
+          "pyexisting": {
+            "baseTokens": 894022,
+            "plugTokens": 904969,
+            "savingsPct": -1.22
+          },
+          "docsheavy": {
+            "baseTokens": 759477,
+            "plugTokens": 680365,
+            "savingsPct": 10.42
+          },
+          "monorepo": {
+            "baseTokens": 854335,
+            "plugTokens": 916705,
+            "savingsPct": -7.3
+          }
+        }
+      }
+    },
+    "nemotron": {
+      "model": "deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning",
+      "suites": {
+        "material": {
+          "episodes": 560,
+          "baseTokens": 249621582,
+          "plugTokens": 135731334,
+          "tokensSaved": 113890248,
+          "pooledSavingsPct": 45.63,
+          "ci95": {
+            "clusters": 14,
+            "p025": 28.716,
+            "median": 45.687,
+            "p975": 51.237
+          },
+          "unweightedMeanCategorySavingsPct": 32.82,
+          "verifiedPairs": 246,
+          "verifiedPairSavingsPct": 48.23,
+          "medianPairSavingsPct": 44.35,
+          "pairedCompletion": {
+            "bothVerified": 246,
+            "baseOnly": 18,
+            "pluginOnly": 10,
+            "neitherVerified": 6
+          },
+          "completion": {
+            "baseVerified": 264,
+            "baseTotal": 280,
+            "plugVerified": 256,
+            "plugTotal": 280,
+            "pluginErrors": 0,
+            "nonzeroExit": 15
+          },
+          "means": {
+            "stepsBase": 21.49,
+            "stepsPlug": 21.22,
+            "wallMsBase": 39414,
+            "wallMsPlug": 46744,
+            "medianWallMsBase": 23492,
+            "medianWallMsPlug": 22350
+          },
+          "costUsdEst": {
+            "base": 9.3583,
+            "plug": 5.6555,
+            "savedPct": 39.57,
+            "perVerifiedSuccess": {
+              "base": 0.03545,
+              "plug": 0.02209,
+              "savedPct": 37.68
+            }
+          },
+          "perCategory": {
+            "fresh": {
+              "baseTokens": 1328622,
+              "plugTokens": 1371719,
+              "savingsPct": -3.24
+            },
+            "existing": {
+              "baseTokens": 10568185,
+              "plugTokens": 6259000,
+              "savingsPct": 40.78
+            },
+            "logheavy": {
+              "baseTokens": 5502843,
+              "plugTokens": 2538492,
+              "savingsPct": 53.87
+            },
+            "gocli": {
+              "baseTokens": 1924410,
+              "plugTokens": 1324849,
+              "savingsPct": 31.16
+            },
+            "rustlib": {
+              "baseTokens": 1935813,
+              "plugTokens": 1728993,
+              "savingsPct": 10.68
+            },
+            "jsonapi": {
+              "baseTokens": 5529712,
+              "plugTokens": 3913781,
+              "savingsPct": 29.22
+            },
+            "greenfieldxl": {
+              "baseTokens": 9761098,
+              "plugTokens": 15486845,
+              "savingsPct": -58.66
+            },
+            "longsession": {
+              "baseTokens": 61592568,
+              "plugTokens": 29429092,
+              "savingsPct": 52.22
+            },
+            "greenfieldlarge": {
+              "baseTokens": 16469373,
+              "plugTokens": 8546642,
+              "savingsPct": 48.11
+            },
+            "existinglong": {
+              "baseTokens": 27379748,
+              "plugTokens": 12878229,
+              "savingsPct": 52.96
+            },
+            "existingphases": {
+              "baseTokens": 44266804,
+              "plugTokens": 21891225,
+              "savingsPct": 50.55
+            },
+            "logheavy2": {
+              "baseTokens": 13880447,
+              "plugTokens": 5981559,
+              "savingsPct": 56.91
+            },
+            "jsonapi2": {
+              "baseTokens": 10617203,
+              "plugTokens": 6188381,
+              "savingsPct": 41.71
+            },
+            "longsession2": {
+              "baseTokens": 38864756,
+              "plugTokens": 18192527,
+              "savingsPct": 53.19
+            }
+          }
+        },
+        "general": {
+          "episodes": 560,
+          "baseTokens": 144944542,
+          "plugTokens": 92689096,
+          "tokensSaved": 52255446,
+          "pooledSavingsPct": 36.05,
+          "ci95": {
+            "clusters": 14,
+            "p025": 10.256,
+            "median": 36.766,
+            "p975": 47.013
+          },
+          "unweightedMeanCategorySavingsPct": 11.64,
+          "verifiedPairs": 255,
+          "verifiedPairSavingsPct": 36.97,
+          "medianPairSavingsPct": 16.83,
+          "pairedCompletion": {
+            "bothVerified": 255,
+            "baseOnly": 9,
+            "pluginOnly": 12,
+            "neitherVerified": 4
+          },
+          "completion": {
+            "baseVerified": 264,
+            "baseTotal": 280,
+            "plugVerified": 267,
+            "plugTotal": 280,
+            "pluginErrors": 0,
+            "nonzeroExit": 14
+          },
+          "means": {
+            "stepsBase": 17.26,
+            "stepsPlug": 17.54,
+            "wallMsBase": 36593,
+            "wallMsPlug": 35018,
+            "medianWallMsBase": 11830,
+            "medianWallMsPlug": 12402
+          },
+          "costUsdEst": {
+            "base": 5.4382,
+            "plug": 3.8049,
+            "savedPct": 30.03,
+            "perVerifiedSuccess": {
+              "base": 0.0206,
+              "plug": 0.01425,
+              "savedPct": 30.82
+            }
+          },
+          "perCategory": {
+            "fresh": {
+              "baseTokens": 1713872,
+              "plugTokens": 1387226,
+              "savingsPct": 19.06
+            },
+            "existing": {
+              "baseTokens": 10684200,
+              "plugTokens": 5464874,
+              "savingsPct": 48.85
+            },
+            "logheavy": {
+              "baseTokens": 8292555,
+              "plugTokens": 2029872,
+              "savingsPct": 75.52
+            },
+            "polyglot": {
+              "baseTokens": 2309268,
+              "plugTokens": 2407585,
+              "savingsPct": -4.26
+            },
+            "pyexisting": {
+              "baseTokens": 1966551,
+              "plugTokens": 1756487,
+              "savingsPct": 10.68
+            },
+            "gocli": {
+              "baseTokens": 1485512,
+              "plugTokens": 1977856,
+              "savingsPct": -33.14
+            },
+            "rustlib": {
+              "baseTokens": 1772438,
+              "plugTokens": 1820892,
+              "savingsPct": -2.73
+            },
+            "jsonapi": {
+              "baseTokens": 5070338,
+              "plugTokens": 4431704,
+              "savingsPct": 12.6
+            },
+            "docsheavy": {
+              "baseTokens": 1408870,
+              "plugTokens": 1182267,
+              "savingsPct": 16.08
+            },
+            "monorepo": {
+              "baseTokens": 1680292,
+              "plugTokens": 2814151,
+              "savingsPct": -67.48
+            },
+            "greenfieldxl": {
+              "baseTokens": 9327185,
+              "plugTokens": 13415072,
+              "savingsPct": -43.83
+            },
+            "longsession": {
+              "baseTokens": 49586126,
+              "plugTokens": 26697184,
+              "savingsPct": 46.16
+            },
+            "greenfieldlarge": {
+              "baseTokens": 18494722,
+              "plugTokens": 12248942,
+              "savingsPct": 33.77
+            },
+            "existinglong": {
+              "baseTokens": 31152613,
+              "plugTokens": 15054984,
+              "savingsPct": 51.67
+            }
+          }
+        }
+      },
+      "combined": {
+        "episodes": 1120,
+        "baseTokens": 394566124,
+        "plugTokens": 228420430,
+        "tokensSaved": 166145694,
+        "pooledSavingsPct": 42.11,
+        "ci95": {
+          "clusters": 18,
+          "p025": 24.928,
+          "median": 42.294,
+          "p975": 49.352
+        },
+        "unweightedMeanCategorySavingsPct": 22.11,
+        "verifiedPairs": 501,
+        "verifiedPairSavingsPct": 44.08,
+        "medianPairSavingsPct": 31.37,
+        "pairedCompletion": {
+          "bothVerified": 501,
+          "baseOnly": 27,
+          "pluginOnly": 22,
+          "neitherVerified": 10
+        },
+        "completion": {
+          "baseVerified": 528,
+          "baseTotal": 560,
+          "plugVerified": 523,
+          "plugTotal": 560,
+          "pluginErrors": 0,
+          "nonzeroExit": 29
+        },
+        "means": {
+          "stepsBase": 19.38,
+          "stepsPlug": 19.38,
+          "wallMsBase": 38003,
+          "wallMsPlug": 40881,
+          "medianWallMsBase": 17145,
+          "medianWallMsPlug": 16345
+        },
+        "costUsdEst": {
+          "base": 14.7965,
+          "plug": 9.4604,
+          "savedPct": 36.06,
+          "perVerifiedSuccess": {
+            "base": 0.02802,
+            "plug": 0.01809,
+            "savedPct": 35.45
+          }
+        },
+        "perCategory": {
+          "fresh": {
+            "baseTokens": 3042494,
+            "plugTokens": 2758945,
+            "savingsPct": 9.32
+          },
+          "existing": {
+            "baseTokens": 21252385,
+            "plugTokens": 11723874,
+            "savingsPct": 44.84
+          },
+          "logheavy": {
+            "baseTokens": 13795398,
+            "plugTokens": 4568364,
+            "savingsPct": 66.88
+          },
+          "gocli": {
+            "baseTokens": 3409922,
+            "plugTokens": 3302705,
+            "savingsPct": 3.14
+          },
+          "rustlib": {
+            "baseTokens": 3708251,
+            "plugTokens": 3549885,
+            "savingsPct": 4.27
+          },
+          "jsonapi": {
+            "baseTokens": 10600050,
+            "plugTokens": 8345485,
+            "savingsPct": 21.27
+          },
+          "greenfieldxl": {
+            "baseTokens": 19088283,
+            "plugTokens": 28901917,
+            "savingsPct": -51.41
+          },
+          "longsession": {
+            "baseTokens": 111178694,
+            "plugTokens": 56126276,
+            "savingsPct": 49.52
+          },
+          "greenfieldlarge": {
+            "baseTokens": 34964095,
+            "plugTokens": 20795584,
+            "savingsPct": 40.52
+          },
+          "existinglong": {
+            "baseTokens": 58532361,
+            "plugTokens": 27933213,
+            "savingsPct": 52.28
+          },
+          "existingphases": {
+            "baseTokens": 44266804,
+            "plugTokens": 21891225,
+            "savingsPct": 50.55
+          },
+          "logheavy2": {
+            "baseTokens": 13880447,
+            "plugTokens": 5981559,
+            "savingsPct": 56.91
+          },
+          "jsonapi2": {
+            "baseTokens": 10617203,
+            "plugTokens": 6188381,
+            "savingsPct": 41.71
+          },
+          "longsession2": {
+            "baseTokens": 38864756,
+            "plugTokens": 18192527,
+            "savingsPct": 53.19
+          },
+          "polyglot": {
+            "baseTokens": 2309268,
+            "plugTokens": 2407585,
+            "savingsPct": -4.26
+          },
+          "pyexisting": {
+            "baseTokens": 1966551,
+            "plugTokens": 1756487,
+            "savingsPct": 10.68
+          },
+          "docsheavy": {
+            "baseTokens": 1408870,
+            "plugTokens": 1182267,
+            "savingsPct": 16.08
+          },
+          "monorepo": {
+            "baseTokens": 1680292,
+            "plugTokens": 2814151,
+            "savingsPct": -67.48
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "episodes": 2240,
+    "baseTokens": 505956460,
+    "plugTokens": 307245596,
+    "tokensSaved": 198710864,
+    "pooledSavingsPct": 39.27,
+    "ci95": {
+      "clusters": 56,
+      "p025": 29.952,
+      "median": 39.412,
+      "p975": 45.402
+    },
+    "unweightedMeanCategorySavingsPct": 19.23,
+    "verifiedPairs": 1019,
+    "verifiedPairSavingsPct": 40.55,
+    "medianPairSavingsPct": 22.26,
+    "pairedCompletion": {
+      "bothVerified": 1019,
+      "baseOnly": 49,
+      "pluginOnly": 37,
+      "neitherVerified": 15
+    },
+    "completion": {
+      "baseVerified": 1068,
+      "baseTotal": 1120,
+      "plugVerified": 1056,
+      "plugTotal": 1120,
+      "pluginErrors": 0,
+      "nonzeroExit": 34
+    },
+    "means": {
+      "stepsBase": 14.59,
+      "stepsPlug": 14.58,
+      "wallMsBase": 29815,
+      "wallMsPlug": 32367,
+      "medianWallMsBase": 14672,
+      "medianWallMsPlug": 14708
+    },
+    "costUsdEst": {
+      "base": 17.1443,
+      "plug": 11.3111,
+      "savedPct": 34.02,
+      "perVerifiedSuccess": {
+        "base": 0.01605,
+        "plug": 0.01071,
+        "savedPct": 33.27
+      }
+    },
+    "perCategory": {
+      "deepseek|material|fresh": {
+        "baseTokens": 479083,
+        "plugTokens": 519201,
+        "savingsPct": -8.37
+      },
+      "deepseek|material|existing": {
+        "baseTokens": 4465078,
+        "plugTokens": 3839603,
+        "savingsPct": 14.01
+      },
+      "deepseek|material|logheavy": {
+        "baseTokens": 1253751,
+        "plugTokens": 881442,
+        "savingsPct": 29.7
+      },
+      "deepseek|material|gocli": {
+        "baseTokens": 866183,
+        "plugTokens": 870261,
+        "savingsPct": -0.47
+      },
+      "deepseek|material|rustlib": {
+        "baseTokens": 990802,
+        "plugTokens": 965685,
+        "savingsPct": 2.54
+      },
+      "deepseek|material|jsonapi": {
+        "baseTokens": 2120556,
+        "plugTokens": 1512362,
+        "savingsPct": 28.68
+      },
+      "deepseek|material|greenfieldxl": {
+        "baseTokens": 2246507,
+        "plugTokens": 1610124,
+        "savingsPct": 28.33
+      },
+      "deepseek|material|longsession": {
+        "baseTokens": 15320669,
+        "plugTokens": 11184389,
+        "savingsPct": 27
+      },
+      "deepseek|material|greenfieldlarge": {
+        "baseTokens": 1429075,
+        "plugTokens": 1463343,
+        "savingsPct": -2.4
+      },
+      "deepseek|material|existinglong": {
+        "baseTokens": 8803541,
+        "plugTokens": 5476785,
+        "savingsPct": 37.79
+      },
+      "deepseek|material|existingphases": {
+        "baseTokens": 12205941,
+        "plugTokens": 7644967,
+        "savingsPct": 37.37
+      },
+      "deepseek|material|logheavy2": {
+        "baseTokens": 2494927,
+        "plugTokens": 1999025,
+        "savingsPct": 19.88
+      },
+      "deepseek|material|jsonapi2": {
+        "baseTokens": 4748629,
+        "plugTokens": 3157350,
+        "savingsPct": 33.51
+      },
+      "deepseek|material|longsession2": {
+        "baseTokens": 11981299,
+        "plugTokens": 7699432,
+        "savingsPct": 35.74
+      },
+      "deepseek|general|fresh": {
+        "baseTokens": 459900,
+        "plugTokens": 467220,
+        "savingsPct": -1.59
+      },
+      "deepseek|general|existing": {
+        "baseTokens": 5590422,
+        "plugTokens": 2686784,
+        "savingsPct": 51.94
+      },
+      "deepseek|general|logheavy": {
+        "baseTokens": 1586579,
+        "plugTokens": 747297,
+        "savingsPct": 52.9
+      },
+      "deepseek|general|polyglot": {
+        "baseTokens": 1066735,
+        "plugTokens": 1075786,
+        "savingsPct": -0.85
+      },
+      "deepseek|general|pyexisting": {
+        "baseTokens": 894022,
+        "plugTokens": 904969,
+        "savingsPct": -1.22
+      },
+      "deepseek|general|gocli": {
+        "baseTokens": 844257,
+        "plugTokens": 867549,
+        "savingsPct": -2.76
+      },
+      "deepseek|general|rustlib": {
+        "baseTokens": 824364,
+        "plugTokens": 988154,
+        "savingsPct": -19.87
+      },
+      "deepseek|general|jsonapi": {
+        "baseTokens": 2044562,
+        "plugTokens": 1449986,
+        "savingsPct": 29.08
+      },
+      "deepseek|general|docsheavy": {
+        "baseTokens": 759477,
+        "plugTokens": 680365,
+        "savingsPct": 10.42
+      },
+      "deepseek|general|monorepo": {
+        "baseTokens": 854335,
+        "plugTokens": 916705,
+        "savingsPct": -7.3
+      },
+      "deepseek|general|greenfieldxl": {
+        "baseTokens": 1863271,
+        "plugTokens": 1912093,
+        "savingsPct": -2.62
+      },
+      "deepseek|general|longsession": {
+        "baseTokens": 14684746,
+        "plugTokens": 10405237,
+        "savingsPct": 29.14
+      },
+      "deepseek|general|greenfieldlarge": {
+        "baseTokens": 1320884,
+        "plugTokens": 1407508,
+        "savingsPct": -6.56
+      },
+      "deepseek|general|existinglong": {
+        "baseTokens": 9190741,
+        "plugTokens": 5491544,
+        "savingsPct": 40.25
+      },
+      "nemotron|material|fresh": {
+        "baseTokens": 1328622,
+        "plugTokens": 1371719,
+        "savingsPct": -3.24
+      },
+      "nemotron|material|existing": {
+        "baseTokens": 10568185,
+        "plugTokens": 6259000,
+        "savingsPct": 40.78
+      },
+      "nemotron|material|logheavy": {
+        "baseTokens": 5502843,
+        "plugTokens": 2538492,
+        "savingsPct": 53.87
+      },
+      "nemotron|material|gocli": {
+        "baseTokens": 1924410,
+        "plugTokens": 1324849,
+        "savingsPct": 31.16
+      },
+      "nemotron|material|rustlib": {
+        "baseTokens": 1935813,
+        "plugTokens": 1728993,
+        "savingsPct": 10.68
+      },
+      "nemotron|material|jsonapi": {
+        "baseTokens": 5529712,
+        "plugTokens": 3913781,
+        "savingsPct": 29.22
+      },
+      "nemotron|material|greenfieldxl": {
+        "baseTokens": 9761098,
+        "plugTokens": 15486845,
+        "savingsPct": -58.66
+      },
+      "nemotron|material|longsession": {
+        "baseTokens": 61592568,
+        "plugTokens": 29429092,
+        "savingsPct": 52.22
+      },
+      "nemotron|material|greenfieldlarge": {
+        "baseTokens": 16469373,
+        "plugTokens": 8546642,
+        "savingsPct": 48.11
+      },
+      "nemotron|material|existinglong": {
+        "baseTokens": 27379748,
+        "plugTokens": 12878229,
+        "savingsPct": 52.96
+      },
+      "nemotron|material|existingphases": {
+        "baseTokens": 44266804,
+        "plugTokens": 21891225,
+        "savingsPct": 50.55
+      },
+      "nemotron|material|logheavy2": {
+        "baseTokens": 13880447,
+        "plugTokens": 5981559,
+        "savingsPct": 56.91
+      },
+      "nemotron|material|jsonapi2": {
+        "baseTokens": 10617203,
+        "plugTokens": 6188381,
+        "savingsPct": 41.71
+      },
+      "nemotron|material|longsession2": {
+        "baseTokens": 38864756,
+        "plugTokens": 18192527,
+        "savingsPct": 53.19
+      },
+      "nemotron|general|fresh": {
+        "baseTokens": 1713872,
+        "plugTokens": 1387226,
+        "savingsPct": 19.06
+      },
+      "nemotron|general|existing": {
+        "baseTokens": 10684200,
+        "plugTokens": 5464874,
+        "savingsPct": 48.85
+      },
+      "nemotron|general|logheavy": {
+        "baseTokens": 8292555,
+        "plugTokens": 2029872,
+        "savingsPct": 75.52
+      },
+      "nemotron|general|polyglot": {
+        "baseTokens": 2309268,
+        "plugTokens": 2407585,
+        "savingsPct": -4.26
+      },
+      "nemotron|general|pyexisting": {
+        "baseTokens": 1966551,
+        "plugTokens": 1756487,
+        "savingsPct": 10.68
+      },
+      "nemotron|general|gocli": {
+        "baseTokens": 1485512,
+        "plugTokens": 1977856,
+        "savingsPct": -33.14
+      },
+      "nemotron|general|rustlib": {
+        "baseTokens": 1772438,
+        "plugTokens": 1820892,
+        "savingsPct": -2.73
+      },
+      "nemotron|general|jsonapi": {
+        "baseTokens": 5070338,
+        "plugTokens": 4431704,
+        "savingsPct": 12.6
+      },
+      "nemotron|general|docsheavy": {
+        "baseTokens": 1408870,
+        "plugTokens": 1182267,
+        "savingsPct": 16.08
+      },
+      "nemotron|general|monorepo": {
+        "baseTokens": 1680292,
+        "plugTokens": 2814151,
+        "savingsPct": -67.48
+      },
+      "nemotron|general|greenfieldxl": {
+        "baseTokens": 9327185,
+        "plugTokens": 13415072,
+        "savingsPct": -43.83
+      },
+      "nemotron|general|longsession": {
+        "baseTokens": 49586126,
+        "plugTokens": 26697184,
+        "savingsPct": 46.16
+      },
+      "nemotron|general|greenfieldlarge": {
+        "baseTokens": 18494722,
+        "plugTokens": 12248942,
+        "savingsPct": 33.77
+      },
+      "nemotron|general|existinglong": {
+        "baseTokens": 31152613,
+        "plugTokens": 15054984,
+        "savingsPct": 51.67
+      }
+    }
+  }
+}

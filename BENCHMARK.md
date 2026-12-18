@@ -1,9 +1,11 @@
 # Benchmark results and methodology
 
-All figures below were recomputed from the raw episode records shipped in
-[`benchmarks/data/`](benchmarks/data/) using
-[`benchmarks/verification/verify-stats.mjs`](benchmarks/verification/verify-stats.mjs).
-Run it yourself: `node benchmarks/verification/verify-stats.mjs`.
+All live-matrix figures below were recomputed from the raw v1.5.1 episode
+records shipped in [`benchmarks/data/v151/`](benchmarks/data/v151/) using
+[`benchmarks/verification/verify-v151.mjs`](benchmarks/verification/verify-v151.mjs).
+Run it yourself: `node benchmarks/verification/verify-v151.mjs`. The script
+writes `benchmarks/verification/stats-v151.json`, including the all-tests row,
+paired outcomes, and median/mean execution times.
 
 ## Environment
 
@@ -11,76 +13,56 @@ Run it yourself: `node benchmarks/verification/verify-stats.mjs`.
 |---|---|
 | OpenCode | v2.5.1 desktop/CLI (`--standalone --format json --auto`) |
 | Operating system | Windows 11 |
-| Model | `deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731` |
-| Pricing basis (estimates) | input $0.06/M, cache read $0.015/M, output $0.18/M |
+| Models | `deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731`; `deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning` |
+| Provider | DeepInfra |
+| Pricing basis (estimates) | DeepSeek: input $0.06/M, cache read $0.015/M, output $0.18/M. Nemotron: input $0.06/M, cache read $0.03/M, output $0.16/M |
 | Measurement | Provider-reported `step_finish` token totals per episode |
-| Verification | Each episode's project test suite executed after the run |
-| Live-evidence build | v1.3.2 bundle, SHA-256 `B20F3915…` |
-| Distributed artifact | v1.5.0 `feweroc.js`, SHA-256 `67F52EE5…` (security corrections; see build provenance) |
+| Verification | Functional verification executed after each run (project tests or injected greenfield acceptance tests; records pass/fail, not every episode passed) |
+| Distributed artifact | v1.5.1 `feweroc.js`, SHA-256 `F8A8E4…` (78,246 bytes) |
 
-Two suites, each four independent batches of 14 categories × 5 repetitions ×
-2 arms (base = no plugin, plug = plugin installed):
+## Matrix
 
-- **General all-category suite** — includes small-task categories.
-- **Material-rich suite** — replaces the four smallest categories with large
-  variants on the biggest fixtures (multi-phase sessions, heavy logs, large
-  JSON API work). This suite intentionally targets compressible workloads and
-  is **not** representative of every coding task.
+Four independent sets per suite per model; each set = 14 categories × 5
+repetitions × 2 arms = 140 episodes. Total **2,240 episodes**, **813,202,056
+provider-reported tokens**.
 
-## Headline results
+| Model | Suite | Episodes | Base tokens | Plugin tokens | Tokens saved | Pooled savings | 95% CI | Verified (plug) |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| DeepSeek V4 Flash | Material-rich | 560 | 69,406,041 | 48,823,969 | 20,582,072 | **29.65%** | 22.5–33.6% | 264/280 |
+| DeepSeek V4 Flash | General | 560 | 41,984,295 | 30,001,197 | 11,983,098 | **28.54%** | 12.4–37.0% | 269/280 |
+| DeepSeek V4 Flash | Combined | 1,120 | 111,390,336 | 78,825,166 | 32,565,170 | **29.24%** | 21.6–33.4% | 533/560 |
+| Nemotron 3.5 Lightning | Material-rich | 560 | 249,621,582 | 135,731,334 | 113,890,248 | **45.63%** | 28.7–51.2% | 256/280 |
+| Nemotron 3.5 Lightning | General | 560 | 144,944,542 | 92,689,096 | 52,255,446 | **36.05%** | 10.3–47.0% | 267/280 |
+| Nemotron 3.5 Lightning | Combined | 1,120 | 394,566,124 | 228,420,430 | 166,145,694 | **42.11%** | 24.9–49.4% | 523/560 |
+| **All tests** | **All suites** | **2,240** | **505,956,460** | **307,245,596** | **198,710,864** | **39.27%** | **30.0–45.4%** | **1,056/1,120** |
 
-| Suite | Episodes | Tokens measured | Pooled savings | 95% CI (project-cluster bootstrap) |
-|---|---:|---:|---:|---|
-| Material-rich | 560 | 119,666,383 | **34.5%** | 25.9–40.1% |
-| General | 560 | 71,716,504 | **29.0%** | 17.0–35.7% |
-| Combined | 1,120 | 191,382,887 | — | — |
+The all-tests 39.3% figure is token-weighted; per-model combined results are
+29.2% (DeepSeek) and 42.1% (Nemotron). Report them separately when quoting a
+specific model. Per-suite and per-model combined 95% CIs are cluster bootstraps
+over unique category names (14 categories per suite; 18 unique names for the
+per-model combined row). The all-tests 95% CI resamples the 56
+model/suite/category clusters. Intervals are low-precision because the number
+of clusters is small.
 
-Additional verified figures (material suite):
-
-- Verified task completion: **268/280 plug vs 267/280 base**; general suite **268/280 vs 271/280**.
-- Plugin errors: **0** in 1,120 episodes.
-- Median paired-episode savings: 28.2% (material), 15.4% (general).
-- Unweighted mean of per-category savings: 23.7% (material), 16.4% (general).
-- Mean steps: 10.86 vs 11.60 (material); 8.37 vs 8.78 (general).
-- Mean wall time: 37.9 s vs 38.6 s (material); 19.8 s vs 20.7 s (general).
-- Estimated cost: $1.118 vs $1.479 (material); $0.701 vs $0.906 (general).
-- Estimated cost per verified success: $0.00417 vs $0.00554 (material); $0.00262 vs $0.00334 (general).
-
-## Build provenance: historical evidence vs distributed artifact
-
-The live figures above were produced by the **v1.3.2** runtime bundle
-(SHA-256 `B20F3915…`). The distributed **v1.5.0** artifact
-(SHA-256 `67F52EE5…`) adds recovery authorization, retention bounds, path
-hardening, and fidelity corrections. It is **not** byte-identical to the
-historical build, and no new paid live campaign was run for it.
-
-What was verified on the final artifact:
-
-| Check | Result |
-|---|---|
-| Unit/integration tests | 58/58 pass (8 new recovery-security tests) |
-| Deterministic identical-request benchmark | 60.49% estimated reduction, 0 observed request-growth violations |
-| Behavior comparison on identical request sequences | 5 of 7 scenarios identical; 2 differ by 1 and 3 estimated tokens (estimator rounding) — no optimization-behavior change |
-| Compression-heavy soak | 3 sessions × 110 turns, 330 requests, 240 admissions, 22 authorized recoveries, 30 cross-session denials, 0 exceptions |
-| Routing overhead in soak | 26.6–27.3 ms average, 50.4–51.1 ms max (deadline 400 ms) |
-| Heap growth | +2.7 MB over the soak |
-| Artifact black-box test | pass |
-| Clean-profile OpenCode install | pass |
-
-Claims that require refreshed live validation: none of the percentage claims
-are asserted as 1.5.0 measurements. They remain **historical v1.3.2
-measurements** and are labeled as such wherever they appear.
+- Verified completion: base **1,068/1,120** (95.36%) vs plugin **1,056/1,120** (94.29%), difference **−1.07 percentage points**. This is an observed difference, not a formal equivalence claim; failures were task/acceptance or provider exits, and causes were classified according to available evidence (0 plugin errors).
+- Paired completion outcomes: **1,019 both verified, 49 baseline-only, 37 plugin-only, 15 neither**. No formal equivalence test was performed.
+- Plugin errors: **0** in 1,120 plugin-enabled episodes (0 across all 2,240). Non-zero exits: 34/2,240 (1.5%).
+- Median execution time: **14,672 ms base vs 14,708 ms plugin** (+0.25%). Mean execution time: **29,815 ms vs 32,367 ms** (+8.56%). No speed improvement is claimed.
+- Mean model steps: **14.59 base vs 14.58 plugin**.
+- Median paired-episode savings (both arms verified, matched by project + repetition + set tag): **19.9% / 10.4%** (DeepSeek material / general); **44.4% / 16.8%** (Nemotron material / general).
+- Unweighted mean category savings: 20.2% / 12.2% (DeepSeek); 32.8% / 11.6% (Nemotron).
 
 ## Per-category results
 
-See [benchmarks/RESULTS.md](benchmarks/RESULTS.md) for full tables, including
-every unfavorable category.
+See [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md) for all 18
+categories and both suites/models.
 
 Summary of unfavorable findings:
 
-- **General suite:** monorepo −38.7%, docsheavy −9.0%, pyexisting −4.0%, polyglot −3.3% (pooled per category). These are small-task categories where instrumented runs recorded zero plugin admissions; the negative averages are model step-count variance, matching an inert-plugin control.
-- **Material suite:** greenfield-xl −45.6%. Acceptance is unreliable in **both** arms at this model tier; the fixture is excluded from support claims.
-- **Whole-task variance:** individual batches ranged from +19.3% to +40.6%. All batches are published.
+- **General suite:** several small-task categories are negative for one or both models (for example monorepo −7.3% DeepSeek / −67.5% Nemotron; rustlib −19.9% DeepSeek / −2.7% Nemotron; gocli −2.8% DeepSeek / −33.1% Nemotron). These categories have little compressible material and are sensitive to step-count variance; the negative results are reported in full.
+- **Greenfield XL:** unreliable at this model tier. DeepSeek material +28.3%, general −2.6%; Nemotron material −58.7%, general −43.8%. Acceptance failures occur in both arms.
+- **Material suite:** fresh is negative for both models (−8.4% DeepSeek, −3.2% Nemotron); Greenfield Large is negative for DeepSeek (−2.4%) and positive for Nemotron (+48.1%).
+- **Batch spread:** individual material sets ranged widely (for example Nemotron material set 1 50.8%, set 2 39.1%, set 3 46.9%, set 4 45.9% after rerun). All sets are published.
 
 ## Deterministic identical-request benchmark
 
@@ -90,36 +72,72 @@ the internal interval estimator, cross-checked with a bytes/4 estimator.
 
 | Metric | Result |
 |---|---:|
-| Scenarios | 10 |
+| Scenarios | **7** |
 | Estimated tokens, baseline | 3,060,657 |
 | Estimated tokens, plugin | 1,209,354 |
-| Estimated reduction | **60.5%** |
-| Bytes reduction | 57.5% |
+| Estimated reduction | **60.49%** (60.5%) |
+| Bytes reduction, captured requests | 57.5% (8,749,055 → 3,717,183) |
 | Request-growth violations under the estimator | **0** |
 
-This benchmark measures the maximum effect on fixed request streams; it is not
-a whole-task savings claim and its counts are estimator-based, not
-provider-reported.
+The black-box replay tool (`repro/replay-offline.mjs`) measures serialized hook
+events rather than the raw captured-request byte totals: it reports 57.6%
+(8,733,255 → 3,701,383) on the v1.5.1 artifact. This benchmark measures the
+maximum effect on fixed request streams; it is not a whole-task savings claim,
+and its token counts are estimator-based, not provider-reported.
+
+## Operational and cost figures
+
+| Model | Suite | Median paired | Steps base/plug | Mean wall ms base/plug | Median wall ms base/plug | Est. cost base/plug | Cost saved | Cost/verified base/plug |
+|---|---|---:|---|---|---|---:|---:|---|
+| DeepSeek | Material | 19.9% | 11.21 / 11.26 | 25,453 / 27,235 | 17,422 / 17,587 | $1.4318 / $1.1199 | 21.8% | $0.00534 / $0.00424 |
+| DeepSeek | General | 10.4% | 8.40 / 8.31 | 17,800 / 20,471 | 10,309 / 10,562 | $0.9160 / $0.7307 | 20.2% | $0.00337 / $0.00272 |
+| Nemotron | Material | 44.4% | 21.49 / 21.22 | 39,414 / 46,744 | 23,492 / 22,350 | $9.3583 / $5.6555 | 39.6% | $0.03545 / $0.02209 |
+| Nemotron | General | 16.8% | 17.26 / 17.54 | 36,593 / 35,018 | 11,830 / 12,402 | $5.4382 / $3.8049 | 30.0% | $0.02060 / $0.01425 |
+| **All tests** | **All** | — | 14.59 / 14.58 | 29,815 / 32,367 | 14,672 / 14,708 | $17.1443 / $11.3111 | 34.02% | $0.01605 / $0.01071 |
+
+Costs are **estimates from recorded list prices**, not invoices. The all-tests
+totals are computed from unrounded per-episode costs; summing the rounded
+per-model subtotals produces slightly different fourth-decimal values. Cost per
+successful task includes expenditure on unsuccessful attempts: $17.1443 / 1,068
+= **$0.01605** base vs $11.3111 / 1,056 = **$0.01071** plugin, a **33.27%**
+estimated reduction per successful task. Median wall time was essentially
+unchanged (+0.25%); mean wall time increased 8.56% and is skewed by long-tail
+episodes. No auxiliary model calls are made.
+
+## Incident disclosure
+
+Nemotron material set 4 hit zero-token provider failures when credits were
+exhausted, and set 3 was contaminated at the end by the same condition. Sets 3
+and 4 were rerun after funds were restored; sets 1 and 2 were kept. Interrupted
+batches were replaced, not trimmed; no episodes were excluded from the final
+retained matrix. The fail-fast runner removed/replaced the target set files
+before rerunning, so the interrupted set-3/set-4 JSON files are not retained;
+the abort marker, original/rerun console logs, and rerun completion marker are
+published in [`benchmarks/data/v151/incident/`](benchmarks/data/v151/incident/README.md).
+
+## Historical evidence
+
+The earlier 1,120-episode v1.3.2 validation is retained in
+`benchmarks/data/{general,material}.json` and `benchmarks/RESULTS.md` for
+provenance only. It is not used for the v1.5.1 headline.
 
 ## Limitations (read before quoting)
 
-- **Single model and provider.** Results do not establish equivalent savings on Claude, GPT, Gemini, DeepSeek-hosted variants, or others.
-- **Single OS and OpenCode version.** Windows 11, OpenCode v2.5.1.
-- **Workload selection.** The material suite over-represents compressible work. The general suite is the broader estimate; neither represents the entire OpenCode user population.
-- **Step-count sampling.** Whole-task totals include model trajectory variance. ±1 step can move a small task by 20–40%. Instrumented runs and an inert-plugin control were used to separate plugin effects from sampling.
+- **Two models, one provider, one OS.** Both models ran through DeepInfra on Windows 11 with OpenCode v2.5.1. Provider and OS diversity remain limited.
+- **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
+- **Workload selection.** The material suite intentionally targets compressible work and is not representative of every task. The general suite is the broader estimate.
+- **Step-count sampling.** Whole-task totals include model trajectory variance. Small tasks and Greenfield XL are noisy; observed completion differences are reported, not dismissed.
 - **Estimator-based admission.** OpenCode exposes no provider tokenizer; admission uses conservative intervals. Zero observed violations is not a mathematical proof.
-- **Monetary figures are estimates** from recorded list prices, not invoices.
-- **Missing records.** Per-episode admission and recovery counts were not recorded in the public episode data; reducer-level attribution exists only as aggregate ablation evidence.
-- **Routing overhead.** In the 110-turn, 3-session soak, routing averaged 26.6–27.3 ms per request (50.4–51.1 ms max). This is local CPU time; smaller requests are faster. The 400 ms deadline bounds the worst case.
-- **Interrupted batch.** A shell timeout interrupted material suite set 3; 110/140 episodes were recovered exactly from the console log and the three unfinished categories were re-run in full (30 episodes). No episodes were excluded.
+- **Monetary figures are estimates** from recorded list prices, not invoices. Provider cache pricing is included in the cost estimate via recorded cache-read rates; prompt-cache reuse behavior is not independently measured.
+- **Interruption/rerun** is disclosed above.
 - **Language coverage.** Some language checks verify text fidelity only, not compiled/executed behavior.
+- **Runtime fidelity/recovery boundaries.** Not every transformation is expand-recoverable, JSON compaction is not universally lossless, superseded folds do not verify the later read succeeded, and reducer suspension state is shared. See [ARCHITECTURE.md](ARCHITECTURE.md#fidelity-and-recovery-boundaries).
+- **Independent reproduction.** The evidence and tooling are public, but the experiments have not been independently reproduced by a third party.
 
-## Evidence
+## Evidence and reproduction
 
-- Raw episodes: `benchmarks/data/general.json`, `benchmarks/data/material.json`
-- Deterministic run: `benchmarks/data/offline.json`
-- Recomputed statistics: `benchmarks/verification/stats.json`
-- Reproduce: [benchmarks/REPRODUCE.md](benchmarks/REPRODUCE.md)
-
-
-
+- Raw v1.5.1 episodes: `benchmarks/data/v151/{material,general}-{deepseek,nemotron}.json` (560 records each).
+- Incident/rerun evidence: `benchmarks/data/v151/incident/`.
+- Recomputed statistics: `benchmarks/verification/stats-v151.json` (per-model, per-suite, and all-tests; paired outcomes; median and mean wall times).
+- Reproduce: [benchmarks/REPRODUCE.md](benchmarks/REPRODUCE.md) and [`repro/`](repro/README.md).
+- Deterministic data: `benchmarks/data/offline.json`; captured requests: `repro/offline-requests.json`.

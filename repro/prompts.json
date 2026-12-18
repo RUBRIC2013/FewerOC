@@ -1,0 +1,110 @@
+{
+  "suites": {
+    "material": [
+      "fresh",
+      "existing",
+      "logheavy",
+      "gocli",
+      "rustlib",
+      "jsonapi",
+      "greenfieldxl",
+      "longsession",
+      "greenfieldlarge",
+      "existinglong",
+      "existingphases",
+      "logheavy2",
+      "jsonapi2",
+      "longsession2"
+    ],
+    "general": [
+      "fresh",
+      "existing",
+      "logheavy",
+      "polyglot",
+      "pyexisting",
+      "gocli",
+      "rustlib",
+      "jsonapi",
+      "docsheavy",
+      "monorepo",
+      "greenfieldxl",
+      "longsession",
+      "greenfieldlarge",
+      "existinglong"
+    ]
+  },
+  "projects": {
+    "fresh": {
+      "template": "fresh",
+      "prompt": "This project is empty except TASK.md. Create a small Node.js project from scratch: write math.mjs exporting add(a,b) and subtract(a,b), write math.test.mjs using node:assert covering both functions including edge cases (zero, negatives), run it with `node math.test.mjs` via bash, and fix anything failing. When every test passes, reply with exactly: DONE"
+    },
+    "existing": {
+      "template": "existing",
+      "prompt": "Run the test suite with bash: node test/run.mjs. Fix the failing tests by editing files under src/ only (do not edit tests). Re-run the suite until it prints ALL PASS. Also count the records in data/big.json using a bash node -e command (do not read the whole file with the read tool). When done, reply with exactly: DONE"
+    },
+    "logheavy": {
+      "template": "logheavy",
+      "prompt": "Run the test suite with bash: node test/run.mjs. It prints a long log; failures are at the end. Fix the bugs in src/calc.mjs (read its contract comments) so the suite passes. Do not edit the test file. Re-run until it prints ALL PASS, then reply with exactly: DONE"
+    },
+    "gocli": {
+      "template": "gocli",
+      "prompt": "Run `node check.mjs` via bash to see the failing contract, read main.go, then fix the normalize function so negative inputs wrap into [0, max). Re-run `node check.mjs` until it prints PASS. Reply with exactly: DONE"
+    },
+    "rustlib": {
+      "template": "rustlib",
+      "prompt": "Run `node check.mjs` via bash to see the failing contract, read lib.rs, then fix the evict function so it removes the oldest entry (FIFO) when full. Re-run `node check.mjs` until it prints PASS. Reply with exactly: DONE"
+    },
+    "jsonapi": {
+      "template": "jsonapi",
+      "prompt": "Run the tests with bash: node test/run.mjs. Fix the failing tests by editing files under src/ only (do not edit tests). Re-run until it prints ALL PASS, then reply with exactly: DONE"
+    },
+    "greenfieldxl": {
+      "template": "greenfieldxl",
+      "prompt": "Read SPEC.md and implement all three modules under src/ exactly per the contract (plus src/index.mjs re-exports). Standard library only. When every module matches the SPEC including edge cases, reply with exactly: DONE"
+    },
+    "longsession": {
+      "template": "existing",
+      "prompt": "Work through six phases in order, using bash/read/edit/write tools. Phase 1: run `node test/run.mjs` and fix all failures in src/ only; re-run until ALL PASS. Phase 2: extract clamp into src/clamp.mjs re-exported from src/stats.mjs; re-run tests. Phase 3: inspect data/big.json with the read tool, then count records and sum bytes via a bash node -e command; write SUMMARY.md with both numbers and the record shape. Phase 4: add src/report.mjs exporting buildReport(records) that returns {count,totalBytes,owners} and re-export it from src/index.mjs; verify with a bash node -e smoke check. Phase 5: rename follower helpers? No—instead run the full suite three times via bash and confirm ALL PASS each time (fresh runs). Phase 6: read src/stats.mjs and src/text.mjs fully once more, fix any remaining inconsistency you find, run the suite a final time. When all phases are complete, reply with exactly: DONE"
+    },
+    "greenfieldlarge": {
+      "template": "greenfieldlarge",
+      "prompt": "Read SPEC.md and implement all four modules under src/ exactly per the contract (including src/index.mjs re-exports). Standard library only, no dependencies. When every module matches the SPEC including edge cases, reply with exactly: DONE"
+    },
+    "existinglong": {
+      "template": "existing",
+      "prompt": "Work in phases, using bash/read/edit/write tools as needed. Phase 1: run `node test/run.mjs` via bash and fix all failures by editing files under src/ only (do not edit tests); re-run until it prints ALL PASS. Phase 2: extract the clamp function into a new file src/clamp.mjs and re-export it from src/stats.mjs so existing imports keep working; re-run the suite. Phase 3: inspect data/big.json with the read tool, then use a bash node -e command to count its records and sum the bytes field; write SUMMARY.md recording the record count, total bytes, and the record shape. Phase 4: run the full suite one final time to confirm ALL PASS. When every phase is done, reply with exactly: DONE"
+    },
+    "polyglot": {
+      "template": "polyglot",
+      "prompt": "Run `node check.mjs` via bash to see the failing contract, read results.log and lib.rs, use grep to find helper_ functions, then fix the one broken function in lib.rs only. Re-run `node check.mjs` until it prints PASS. When done, reply with exactly: DONE"
+    },
+    "pyexisting": {
+      "template": "pyexisting",
+      "prompt": "Run the tests with bash: python test_app.py. Fix the failing tests by editing app.py only (do not edit tests). Re-run until it prints ALL PASS, then reply with exactly: DONE"
+    },
+    "docsheavy": {
+      "template": "docsheavy",
+      "prompt": "Run `node check.mjs` via bash to see the failing contract, read the docs under docs/ and src/config.mjs, then fix src/config.mjs so it matches the documented retention default. Re-run `node check.mjs` until it prints PASS. Reply with exactly: DONE"
+    },
+    "monorepo": {
+      "template": "monorepo",
+      "prompt": "Run `node check.mjs` via bash to see the failing cross-package contract, read shared/types.md plus the API and worker code, then fix the mismatch on the API side (packages/api) only. Re-run `node check.mjs` until it prints PASS. Reply with exactly: DONE"
+    },
+    "existingphases": {
+      "template": "existing",
+      "prompt": "Work in phases, using bash/read/edit/write tools. Phase 1: run `node test/run.mjs` via bash and fix all failures by editing files under src/ only (do not edit tests); re-run until it prints ALL PASS. Phase 2: inspect data/big.json with the read tool, then count records and sum bytes via a bash node -e command; write SUMMARY.md with both numbers and the record fields. Phase 3: read src/stats.mjs fully; extract the mean function into a new file src/mean.mjs (export function mean with the same signature/body), and change src/index.mjs to re-export mean from ./mean.mjs while clamp and percentile still come from ./stats.mjs (leave src/stats.mjs itself unchanged); re-run the suite. Phase 4: add src/report.mjs exporting buildReport(records) returning {count, totalBytes, owners} where owners is the sorted array of unique owner values, and re-export buildReport from src/index.mjs; verify with a bash node -e smoke check importing it and passing an empty array. Phase 5: run the full suite three times via bash and confirm ALL PASS each time (fresh runs). When every phase is complete, reply with exactly: DONE"
+    },
+    "logheavy2": {
+      "template": "logheavy",
+      "prompt": "Run the test suite saving its output with bash: `node test/run.mjs > results.log 2>&1`. Inspect results.log with grep for FAIL and error lines, and read the contract comments in src/calc.mjs. Fix the bugs in src/calc.mjs only (do not edit the test file). Re-run saving output again (`node test/run.mjs > results.log 2>&1`) until it prints ALL PASS. Then run the suite two more times via bash and confirm ALL PASS each time. When done, reply with exactly: DONE"
+    },
+    "jsonapi2": {
+      "template": "jsonapi",
+      "prompt": "Work in phases. Phase 1: run the tests with bash (`node test/run.mjs`); fix the failing tests by editing files under src/ only (do not edit tests); re-run until it prints ALL PASS. Phase 2: read src/app.mjs fully with the read tool; count the exported route functions via bash (`grep -c 'export function route' src/app.mjs`). Phase 3: run the tests two more times via bash confirming ALL PASS each time, and via a bash node -e command import { handle } from './src/app.mjs' and print handle('GET','/health') and handle('GET','/r3'). When every phase is done, reply with exactly: DONE"
+    },
+    "longsession2": {
+      "template": "existing",
+      "prompt": "Work in phases, using bash/read/edit/write tools. Phase 1: run `node test/run.mjs` and fix all failures in src/ only; re-run until ALL PASS. Phase 2: read README.md, src/text.mjs and src/stats.mjs fully; create SUMMARY.md listing the non-helper exports (slugify, truncate, titleCase, mean, clamp, percentile). Phase 3: extract clamp into src/clamp.mjs and re-export it from src/index.mjs (keep src/stats.mjs unchanged so existing imports keep working); re-run the suite. Phase 4: inspect data/big.json with the read tool, count records and sum bytes via a bash node -e command, and append both numbers to SUMMARY.md. Phase 5: run the full suite three times via bash and confirm ALL PASS each time. Phase 6: read src/text.mjs once more and verify slugify, truncate and titleCase are unchanged. When every phase is complete, reply with exactly: DONE"
+    }
+  }
+}

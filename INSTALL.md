@@ -3,7 +3,7 @@
 ## Requirements
 
 - OpenCode v2.5 or newer. **Directly validated on v2.5.1 (Windows 11, desktop/CLI).** Other v2.5+ builds and operating systems are expected to work but are not directly validated.
-- No Node.js install, no `npm install`, no account, no API keys for FewerOC itself.
+- No Node.js install, no `npm install`, no account, no API keys for FewerOC itself. Ordinary OpenCode model communication still requires whatever connectivity and provider credentials its configured model uses; FewerOC itself makes no network calls.
 
 ## Install (project)
 
@@ -38,9 +38,12 @@ Expected value is recorded in `SHA256SUMS.txt` and `release/MANIFEST.json`.
 1. Replace the old `feweroc.js` with the new file.
 2. `/reload`.
 
-There is no migration step. Local counters continue from their previous values;
-recovery artifacts from the previous version remain readable because the handle
-format is unchanged.
+There is no migration step. Local counters continue from their previous values.
+Recovery artifacts created by older versions may be unavailable under the
+current session/project authorization and retention rules (session/project
+binding, the 512,000-character persistence cap, the 200-entry index, and the
+7-day TTL); if a handle is rejected, re-read or re-run the original tool to
+recreate it. Native OpenCode history is not modified by upgrading.
 
 ## Uninstall
 
@@ -49,11 +52,11 @@ format is unchanged.
 
 This removes the plugin from new requests. It does **not** automatically delete
 plugin-scoped storage that OpenCode may have retained (local counters and capped
-recovery artifacts). See [PRIVACY.md](PRIVACY.md#cleanup) for how to clear it.
+recovery artifacts). See [PRIVACY.md](PRIVACY.md#clearing-local-data) for how to clear it.
 
 ## Troubleshooting
 
-- **No effect on tiny tasks:** expected. Below 8 tool results FewerOC admits only lossless encodings; short sessions are re-sent too few times for marginal omissions to pay off.
+- **Little effect on tiny tasks:** expected. Below 8 tool results FewerOC admits only JSON compaction (safe values), byte-identical duplicate/subset pointers at ≥1,024 estimated tokens, and large shell-result views at ≥4,000 estimated tokens (which may include a handle-bearing head/tail omission). It does not create skeletons/prose/search/revision/superseded folds or prune tools below 8 results. Effects on tiny tasks are usually near zero but can vary with sampling.
 - **`/feweroc-status` shows low admissions:** check whether your sessions contain large logs, large JSON, or long histories. Savings scale with compressible material.
 - **Plugin not loading:** confirm the file is directly inside `.opencode/plugins/` and ends in `.js`; run `/reload`; check OpenCode's log for load errors.
 - **Model errors after install:** remove the file and `/reload`. FewerOC falls back to the native request on any internal error, but if you suspect an interaction, please report it (see [SUPPORT.md](SUPPORT.md)).

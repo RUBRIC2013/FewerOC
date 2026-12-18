@@ -2,66 +2,71 @@
 
 ## 1. Verify the artifact
 
-```sh
-# Windows PowerShell
+Download `feweroc.js` and `SHA256SUMS.txt` from the same GitHub Release.
+Run the command for your system in the directory where you saved them:
+
+```powershell
 Get-FileHash .\feweroc.js -Algorithm SHA256
-# macOS/Linux
+```
+
+```sh
 shasum -a 256 feweroc.js
 ```
 
-Compare with `../SHA256SUMS.txt`.
+Compare the hash with the `feweroc.js` entry in `SHA256SUMS.txt`. The expected
+hash is also recorded in [`release/MANIFEST.json`](../release/MANIFEST.json).
 
-## 2. Recompute every published statistic
+## 2. Recompute the v1.5.1 two-model statistics
 
-Requires Node.js 20+ (builtins only, no installs).
+```sh
+node benchmarks/verification/verify-v151.mjs
+```
+
+This reads `benchmarks/data/v151/{material,general}-{deepseek,nemotron}.json`
+(560 records each), recomputes pooled savings, per-category savings,
+cluster-bootstrap CIs, completion, paired outcomes, step/latency means and
+medians, and cost estimates, and writes
+`benchmarks/verification/stats-v151.json` (including the all-tests row).
+
+## 3. Recompute the earlier general evidence
 
 ```sh
 node benchmarks/verification/verify-stats.mjs
 ```
 
-This reads `benchmarks/data/general.json`, `material.json`, and `offline.json`,
-recomputes pooled savings, per-category savings, cluster-bootstrap CIs, medians,
-completion, step/tool/latency means, and cost estimates, then writes
-`benchmarks/verification/stats.json`.
+This recomputes the historical 1,120-episode v1.3.2 evidence from
+`benchmarks/data/{general,material}.json` and `offline.json`.
 
-Compare against [RESULTS.md](RESULTS.md). Rounding differences of ±0.1
-percentage points can occur because the published tables round to one decimal.
+## 4. Reproduce the live runs
 
-## 3. Black-box A/B against your own workload
+The public reproduction pack is in [`../repro/`](../repro/README.md):
 
-`verification/blackbox-ab.mjs` runs the same task with and without the plugin
-using your installed OpenCode CLI and reports provider-reported token totals.
-It does not require any FewerOC implementation source.
+- `gen-fixtures.mjs` regenerates the fixture templates (12 template directories serving the 13 logical fixture families; `longsession` reuses `existing`).
+- `prompts.json` contains the exact prompts and suite membership.
+- `run-ab.mjs` is the sanitized A/B harness.
+- `acceptance/` contains the hidden greenfield acceptance tests.
+- `offline-requests.json` + `replay-offline.mjs` reproduce the deterministic request replay.
+
+The interruption/rerun evidence for Nemotron material sets 3–4 is in
+`benchmarks/data/v151/incident/`.
+
+## 5. Black-box A/B against your own workload
 
 ```sh
-node benchmarks/verification/blackbox-ab.mjs \
-  --template path/to/pristine-project-copy \
-  --prompt "Your task prompt here" \
-  --model provider/model \
-  --repeat 3
+cd repro
+node gen-fixtures.mjs ./fixtures
+node run-ab.mjs --suite material --repeat 5 \
+  --model provider/model --cli /path/to/opencode --plugin ../feweroc.js
 ```
 
-Notes:
-
-- The template is copied fresh for each run; provide a directory containing a
-  project and a task the model can complete non-interactively.
-- The script looks for `opencode` on PATH, or pass `--cli <path>`.
-- It copies `feweroc.js` into `.opencode/plugins/` for the plug arm.
-- Verification is your responsibility: run the project's tests afterwards if
-  you want a functional-success comparison.
-- This measures *your* workload. It will not reproduce the published fixtures
-  exactly, because those fixture generators are not part of the public package.
-
-## 4. Deterministic request replay
-
-The replay harness requires captured request fixtures that are not part of the
-public package. The published `data/offline.json` contains its results
-(scenario-level baseline/plugin estimates and violation count). The method is
-described in [METHODOLOGY.md](METHODOLOGY.md).
+Results are written to `repro/ab-results.json`.
 
 ## Reproducibility limits
 
 - Live results depend on model, provider, date, and sampling. Expect variation.
-- The exact private fixture generators and task prompts are not published;
-  their shapes and categories are described in `BENCHMARK.md`.
+- The fixture generators are public in `repro/`; generated projects are deterministic.
 - Monetary figures depend on provider pricing at validation time.
+- The deterministic replay tool measures serialized bytes; the published token
+  estimates come from the plugin's internal estimator and are not independently
+  recomputable from the replay tool alone.
+- The experiments have not been independently reproduced by a third party.

@@ -1,0 +1,13 @@
+{
+  "key": "nemotron",
+  "model": "deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning",
+  "tag": "v151-nemotron",
+  "suites": [
+    "material"
+  ],
+  "sets": [
+    3,
+    4
+  ],
+  "completedAt": "2026-12-17T19:33:30.147Z"
+}
