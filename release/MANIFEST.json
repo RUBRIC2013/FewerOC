@@ -1,14 +1,14 @@
 {
   "product": "FewerOC",
   "category": "Automated token-economy engine for OpenCode",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "releaseDate": "2026-12-18",
   "distributionModel": "Proprietary freeware",
   "license": "FewerOC Proprietary Freeware License (see LICENSE.txt); sole license, no prior public grant",
   "artifact": {
     "file": "feweroc.js",
-    "sizeBytes": 78242,
-    "sha256": "D636594E6E60E8AA16C21C3C4CC94BE3EA6EC3A777120F99B7725DEF188C5E82",
+    "sizeBytes": 80343,
+    "sha256": "A38A94AE072E699845FAEB39FD1836CC6F0E88173B3F7C6D78293A2AA60F6E10",
     "format": "ESM JavaScript, single file",
     "runtimeImports": ["node:fs/promises", "node:path", "node:crypto"],
     "minified": false,
@@ -24,20 +24,26 @@
       "version": "1.5.1",
       "sizeBytes": 78246,
       "sha256": "F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81",
-      "note": "The 2,240-episode live matrix was measured on this build. v1.5.2 was not rerun through the live matrix; live-matrix evidence remains attributed to this artifact."
+      "note": "The 2,240-episode live matrix was measured on this build. v1.5.3 (including the unpublished v1.5.2 changes) was not rerun through the live matrix; live-matrix evidence remains attributed to this artifact."
+    },
+    "unpublishedBuild": {
+      "version": "1.5.2",
+      "note": "Not published separately; its provider-metadata protection fix is included in v1.5.3."
     },
     "finalArtifactChanges": [
       "v1.5.0: recovery authorization bound to host session and project; aggregate memory limits; durable retention bounds; path containment; fidelity fixes",
       "v1.5.1: version/banner and validation release only; no optimization-logic changes",
       "v1.5.2: local tool results carrying providerMetadata are no longer protected solely by metadata presence; protection uses providerExecuted === true or non-null native metadata; cache hints and opaque content remain protected",
+      "v1.5.3: status/reset report prompts routed with a throwaway stats copy and excluded from counters; reset persists zero via serialized writes; status summary reports savings percentage, average per optimized request, top contributors, and shared-counter scope",
       "Embedded license notice in artifact header"
     ],
     "verificationOnFinalArtifact": {
-      "unitIntegrationTests": "59/59 pass",
+      "unitIntegrationTests": "60/60 pass",
       "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209349 },
       "replay": { "serializedBytesBefore": 8733255, "serializedBytesAfter": 3701383, "byteReductionPct": 57.6 },
       "metadataProtectionRegression": "providerMetadata-only local results admitted; providerExecuted=true and native metadata protected; cache hints protected",
-      "behaviorComparison": "v1.5.2 deterministic replay differs from v1.5.1 only by newly eligible spans: total plugin estimate 1,209,349 vs 1,209,354 (existing-long +1, log-heavy -6 estimated tokens); 0 request-growth violations."
+      "statusResetRegression": "status/reset report prompts excluded from counters; immediate status after reset reports zero; reset persists zero through serialized writes",
+      "behaviorComparison": "v1.5.2 deterministic replay differs from v1.5.1 only by newly eligible spans: total plugin estimate 1,209,349 vs 1,209,354 (existing-long +1, log-heavy -6 estimated tokens); v1.5.3 router behavior is unchanged from v1.5.2 (status/reset accounting only). 0 request-growth violations."
     }
   },
   "validatedEnvironment": {
@@ -75,7 +81,7 @@
       }
     },
     "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209349, "capturedBytesBase": 8749055, "capturedBytesPlugin": 3717183, "capturedBytesReductionPct": 57.51, "replayBytesReductionPct": 57.6 },
-    "unitTests": 59
+    "unitTests": 60
   },
   "build": {
     "command": "npm run build:dist",

@@ -86,8 +86,9 @@ tool call sent to your provider.
 
 - `/feweroc-status` and `/feweroc-reset` display local reports by calling
   `ctx.session.prompt`; manually invoking them sends a prompt and may consume
-  ordinary model tokens. `/feweroc-reset` clears counters (not recovery
-  artifacts).
+  ordinary model tokens. Report prompts are excluded from counters. `/feweroc-reset`
+  clears counters (not recovery artifacts), persists zero, and an immediate
+  status starts at zero. Counters are shared across sessions in the profile.
 - Recovery artifacts are scoped to the session and project that produced them;
   other sessions cannot read them even with a valid handle.
 - To remove persisted recovery artifacts, delete the plugin-scoped keys from

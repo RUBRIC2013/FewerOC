@@ -1,8 +1,8 @@
 # v1.5.1 raw episode records (live-matrix evidence build)
 
-These 2,240 live records were measured on v1.5.1 (`F8A8E4…`). v1.5.2 is a
-compatibility fix for provider metadata protection and was not rerun through
-the live matrix.
+These 2,240 live records were measured on v1.5.1 (`F8A8E4…`). v1.5.2 (provider
+metadata protection fix) and v1.5.3 (status/reset accounting fixes) were not
+rerun through the live matrix.
 
 Four files, each containing 560 records (14 categories × 5 repetitions × 2 arms × 4 sets):
 

@@ -236,6 +236,22 @@ reports. The slash commands call `ctx.session.prompt` to display the report, so
 **manually requesting them sends a prompt and may consume ordinary model
 tokens**. Automatic optimization makes no auxiliary model calls.
 
+- Report prompts (recognized by the `[FewerOC local report` marker) are routed
+  with a throwaway stats copy: they may still be optimized for that request, but
+  they do not increment counters or change the last decision.
+- `/feweroc-reset` replaces counters with a fresh zeroed state (`lastReason =
+  reset`), persists it through a serialized write queue, and then sends its own
+  excluded report prompt. An immediate `/feweroc-status` therefore shows zero
+  until real requests arrive.
+- Counters are plugin-profile-wide, shared across sessions in the same OpenCode
+  profile. Status reports requests seen/optimized, estimated tokens saved,
+  percent of baseline on optimized requests, average saved per optimized
+  request, baseline/committed estimates, module contributors, and rejection
+  reasons. Savings are conservative same-request estimator deltas across
+  optimized requests, not provider-reported counts or whole-task guarantees.
+- Persisted stats writes are snapshotted and serialized so an older in-flight
+  write cannot overwrite a reset.
+
 ## What is deliberately absent
 
 - No model calls for routing or optimization.

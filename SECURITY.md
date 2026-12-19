@@ -5,11 +5,17 @@
 | Version | Status |
 |---|---|
 | 1.5.x | Current release line |
-| ≤ 1.4.x | Superseded; upgrade to 1.5.2 or later |
+| ≤ 1.4.x | Superseded; upgrade to 1.5.3 or later |
 
 ## Release note
 
-**1.5.2** is a compatibility fix for provider metadata protection: local tool
+**1.5.3** fixes status/reset accounting: status and reset report prompts are
+routed with a throwaway stats copy and cannot change counters; `/feweroc-reset`
+persists zero and an immediate status starts at zero. Persisted stats writes are
+serialized. The 2,240-episode live matrix was not rerun for 1.5.3 and remains
+attributed to the 1.5.1 build.
+
+**1.5.2** was a compatibility fix for provider metadata protection: local tool
 results carrying `providerMetadata` are eligible again; provider-owned results
 are protected by `providerExecuted === true` or non-null `native` metadata,
 while cache hints and opaque content remain protected. The 2,240-episode live
@@ -119,7 +125,11 @@ free, independently maintained product with no formal SLA.
   in OpenCode plugin storage; it is not isolated per session.
 - **Status commands.** `/feweroc-status` and `/feweroc-reset` call
   `ctx.session.prompt` and may consume ordinary model tokens when manually
-  invoked. Automatic optimization makes no auxiliary model calls.
+  invoked. Report prompts are detected by their local-report marker and routed
+  with a throwaway stats copy, so they do not change counters or last decision.
+  `/feweroc-reset` persists a zeroed state through a serialized write queue;
+  counters are shared across sessions in the same plugin profile. Automatic
+  optimization makes no auxiliary model calls.
 - **What is not protected.** FewerOC does not sandbox the model, the provider,
   or other plugins. Ordinary OpenCode operation sends your context to the
   configured model provider; that is outside FewerOC's control.
@@ -133,7 +143,8 @@ free, independently maintained product with no formal SLA.
   dev-only toolchain reported 1 high and 15 moderate findings in development
   packages that are not shipped in the artifact. No new CVE scan of the
   development toolchain was run specifically for the 1.5.1
-  documentation/validation release or the 1.5.2 compatibility fix.
+  documentation/validation release, the 1.5.2 compatibility fix, or the 1.5.3
+  status/reset fixes.
 - Concurrent multi-session behavior was exercised in a 3-session, 330-request
   compression-heavy soak, but not under production load or adversarial
   concurrency.
