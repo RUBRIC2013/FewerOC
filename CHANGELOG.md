@@ -1,9 +1,33 @@
 # Changelog
 
-## 1.5.3 — status/reset accounting fixes (includes all changes since 1.5.1)
+## 1.5.4 — large-context deadline and estimator performance fixes (includes all changes since 1.5.1)
 
-- This is the public release after 1.5.1; v1.5.2 was not published separately
-  and its changes are included here.
+- This is the public release after 1.5.1; v1.5.2 and v1.5.3 were not published
+  separately and their changes are included here.
+- Rewrote the internal token estimator as an equivalent manual scanner
+  (verified identical estimates on 5,057 sample texts). Large-context routing is
+  several times faster; a synthetic ~1.3M-estimated-token request dropped from
+  ~610 ms to ~170 ms.
+- Cooperative candidate-generation budget raised from 400 ms to **1,500 ms**.
+- Removed the post-gate deadline rejection: once the whole-request admission
+  gate has been computed, applying is cheap and completed work is no longer
+  discarded for exceeding the budget after the gate. This fixes large rewrite
+  sessions where every request was rejected by `deadline`.
+- Optimized `statusLine` to scan lines instead of matching a whole-text `.*`
+  regex.
+- Added a regression test for a large rewrite context admitted under the
+  cooperative budget. Tests: **61/61 pass**.
+- Includes v1.5.2 provider-metadata protection fix and v1.5.3 status/reset
+  fixes.
+- Deterministic benchmark: 60.49% (value-equivalent estimator; routing unchanged
+  from v1.5.2), 7 scenarios, 0 observed request-growth violations. Replay on
+  v1.5.4: 57.6% serialized-byte reduction.
+- The 2,240-episode live matrix was not rerun for v1.5.4; live evidence remains
+  attributed to v1.5.1 (`F8A8E4…`).
+
+## 1.5.3 — status/reset accounting fixes (unpublished; folded into 1.5.4)
+
+- This release was not published separately; its changes are included in 1.5.4.
 - `/feweroc-reset` now starts at zero and stays at zero until real requests
   arrive. Status/reset report prompts are detected by their report marker and
   routed with a throwaway stats copy, so they cannot add a full-history routing
@@ -24,7 +48,7 @@
 - The 2,240-episode live matrix was not rerun for v1.5.3; live evidence remains
   attributed to v1.5.1 (`F8A8E4…`).
 
-## 1.5.2 — provider metadata protection compatibility fix (unpublished; folded into 1.5.3)
+## 1.5.2 — provider metadata protection compatibility fix (unpublished; folded into 1.5.4)
 
 - Fixed over-protection of local tool results: `providerMetadata` attached to
   every tool-result part no longer marks the span protected. Provider-owned

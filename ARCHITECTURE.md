@@ -165,12 +165,15 @@ mathematical proof against every provider tokenizer or serializer.**
   unexpired artifact whose handle names a read tool.
 - Reducer suspension is shared local plugin state persisted in OpenCode plugin
   storage; counters and suspension are not isolated per session.
-- The 400 ms deadline is checked cooperatively at several points (subset scan,
-  span loop, before the gate, before apply). It is not a hard preemptive
-  execution bound, and the apply loop itself is not deadline-checked. A checked
-  deadline overrun before apply returns the native request. Exceptions are
-  caught and own tools are stripped, but replacements already applied are not
-  guaranteed to be rolled back.
+- The **1,500 ms** cooperative candidate-generation budget is checked at the
+  subset scan and span loop. It is not a hard preemptive execution bound, and
+  the apply loop itself is not deadline-checked. If the budget expires before
+  candidate generation finishes, the native request is returned. Once the
+  whole-request gate has been computed, the request is applied rather than
+  discarded for exceeding the budget after the gate (v1.5.4 fix); discarding
+  completed work saved no time and caused large-context requests to be rejected
+  by deadline. Exceptions are caught and own tools are stripped, but
+  replacements already applied are not guaranteed to be rolled back.
 - There is no explicit provider prompt-cache optimization. System text (apart
   from own tool listings) and persisted history are untouched, and views are
   deterministic for a given request. When an older span is first transformed,

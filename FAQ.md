@@ -1,28 +1,42 @@
 # Frequently asked questions
 
-**What changed in v1.5.3 since v1.5.1?**
-v1.5.3 includes all changes since v1.5.1. The provider-metadata protection fix
-(v1.5.2 was not published separately; folded into v1.5.3) makes local tool
-results carrying `providerMetadata` eligible again: provider-owned results are
-protected by `providerExecuted === true` or non-null `native` metadata. v1.5.3
-also fixes status/reset accounting: `/feweroc-reset` starts at zero and its
-report prompt (and the status report prompt) no longer adds a full-history
-routing delta; the status summary now shows optimized-request percentage,
-estimated tokens saved as a percentage of baseline, average saved per optimized
-request, and clearer module/rejection details. The 2,240-episode live matrix was
-not rerun after v1.5.1; those numbers belong to the v1.5.1 build. v1.5.3 passes
-60/60 tests, the deterministic benchmark (60.49%), and black-box replay (57.6%
-byte reduction).
+**What changed in v1.5.4 since v1.5.1?**
+v1.5.4 includes all changes since v1.5.1 (v1.5.2 and v1.5.3 were not published
+separately; folded into v1.5.4):
+- **Large-context deadline fix:** an equivalent faster token estimator makes
+  routing several times quicker; the cooperative candidate-generation budget is
+  now 1,500 ms; and once the admission gate has been computed the request is
+  applied instead of being discarded for exceeding the deadline after the gate.
+- **Provider-metadata protection fix (from v1.5.2):** local tool results
+  carrying `providerMetadata` are eligible again; provider-owned results are
+  protected by `providerExecuted === true` or non-null `native` metadata.
+- **Status/reset fixes (from v1.5.3):** `/feweroc-reset` starts at zero and its
+  report prompt (and the status report prompt) no longer adds a full-history
+  routing delta; the status summary shows optimized-request percentage,
+  estimated tokens saved as a percentage of baseline, average saved per
+  optimized request, and clearer module/rejection details.
+
+The 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong
+to the v1.5.1 build. v1.5.4 passes 61/61 tests, the deterministic benchmark
+(60.49%), and black-box replay (57.6% byte reduction).
+
+**Why were all my large-rewrite requests rejected by `deadline`?**
+Before v1.5.4, the 400 ms budget could be exceeded while routing a large context,
+and even a request that had already passed the admission gate was rejected if
+the final deadline check fired. v1.5.4 uses a faster value-equivalent estimator,
+raises the cooperative budget to 1,500 ms, and applies completed gate results
+instead of discarding them. If a request is still rejected by deadline, it means
+candidate generation itself did not finish within 1,500 ms.
 
 **I upgraded from an old build and still see zero admissions. What should I check?**
 Remove old `feweroc.ts` files from `.opencode/plugins/` (project and global) and
-make sure only v1.5.3 `feweroc.js` is installed. Pre-1.5 builds used a different
+make sure only v1.5.4 `feweroc.js` is installed. Pre-1.5 builds used a different
 filename and could treat metadata key presence as protection. Confirm the first
-line starts with `/*! FewerOC 1.5.3` and the SHA-256 matches `SHA256SUMS.txt`.
+line starts with `/*! FewerOC 1.5.4` and the SHA-256 matches `SHA256SUMS.txt`.
 
 **Why did `/feweroc-status` show a large number right after `/feweroc-reset`?**
 Before v1.5.3, the reset command's own report prompt re-entered the context hook
-and counted a full-history routing delta. v1.5.3 detects report prompts and
+and counted a full-history routing delta. v1.5.3+ detects report prompts and
 routes them with a throwaway stats copy, so reset stays at zero until real
 requests arrive. Counters are shared across sessions in the profile; use reset
 to zero them.
@@ -144,9 +158,9 @@ disable FewerOC entirely, remove the file.
 Nothing. Free for personal and commercial use.
 
 **Which OpenCode version?**
-Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.3 is the compatibility and
-status-accounting release tested against the same OpenCode plugin schema. v2.5+
-is expected but unverified; future versions are not claimed.
+Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.4 is the current compatibility,
+status-accounting, and large-context release tested against the same OpenCode
+plugin schema. v2.5+ is expected but unverified; future versions are not claimed.
 
 **Does FewerOC guarantee lower bills?**
 No. It reduces estimated request size and measured pooled tokens on the tested

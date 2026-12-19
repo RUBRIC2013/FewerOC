@@ -5,15 +5,22 @@
 | Version | Status |
 |---|---|
 | 1.5.x | Current release line |
-| ≤ 1.4.x | Superseded; upgrade to 1.5.3 or later |
+| ≤ 1.4.x | Superseded; upgrade to 1.5.4 or later |
 
 ## Release note
 
-**1.5.3** fixes status/reset accounting: status and reset report prompts are
+**1.5.4** fixes large-context deadline rejections: the token estimator is now a
+value-equivalent manual scanner, the cooperative candidate-generation budget is
+1,500 ms, and a request that has passed the whole-request gate is applied
+instead of discarded for exceeding the budget after the gate. It includes the
+1.5.3 status/reset fixes and the 1.5.2 provider-metadata protection fix
+(v1.5.2/v1.5.3 were not published separately). The 2,240-episode live matrix was
+not rerun for 1.5.4 and remains attributed to the 1.5.1 build.
+
+**1.5.3** fixed status/reset accounting: status and reset report prompts are
 routed with a throwaway stats copy and cannot change counters; `/feweroc-reset`
 persists zero and an immediate status starts at zero. Persisted stats writes are
-serialized. The 2,240-episode live matrix was not rerun for 1.5.3 and remains
-attributed to the 1.5.1 build.
+serialized.
 
 **1.5.2** was a compatibility fix for provider metadata protection: local tool
 results carrying `providerMetadata` are eligible again; provider-owned results
@@ -92,10 +99,12 @@ free, independently maintained product with no formal SLA.
   a refreshed timestamp. Without a delete API, entries dropped from the index
   may remain readable until their own TTL, and residual bytes may remain in
   host storage until it is cleared.
-- **Fallback.** A malformed request, an exception before apply, or a checked
-  deadline overrun results in the native request being sent unchanged. The
-  400 ms deadline is checked cooperatively at several points, not enforced as a
-  hard preemptive bound, and the apply loop is not deadline-checked. If an
+- **Fallback.** A malformed request, an exception before apply, or a candidate
+  generation pass that exceeds the 1,500 ms cooperative budget results in the
+  native request being sent unchanged. The budget is checked at the subset scan
+  and span loop, not enforced as a hard preemptive bound; the apply loop is not
+  deadline-checked. Once the whole-request gate has been computed, the request
+  is applied rather than rejected for exceeding the budget after the gate. If an
   exception occurs during the apply loop, it is caught and FewerOC's own tools
   are stripped, but replacements already applied are not guaranteed to be
   rolled back.
@@ -143,8 +152,8 @@ free, independently maintained product with no formal SLA.
   dev-only toolchain reported 1 high and 15 moderate findings in development
   packages that are not shipped in the artifact. No new CVE scan of the
   development toolchain was run specifically for the 1.5.1
-  documentation/validation release, the 1.5.2 compatibility fix, or the 1.5.3
-  status/reset fixes.
+  documentation/validation release, the 1.5.2 compatibility fix, the 1.5.3
+  status/reset fixes, or the 1.5.4 large-context/deadline fixes.
 - Concurrent multi-session behavior was exercised in a 3-session, 330-request
   compression-heavy soak, but not under production load or adversarial
   concurrency.

@@ -7,34 +7,38 @@ no settings, no telemetry, no auxiliary model calls.
 
 **Proprietary freeware — free for personal and commercial use.**
 
-[**Download feweroc.js v1.5.3**](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.3/feweroc.js) · [Install in 3 steps](#install) · [Full evidence](BENCHMARK.md) · [License](LICENSE.txt)
+[**Download feweroc.js v1.5.4**](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.4/feweroc.js) · [Install in 3 steps](#install) · [Full evidence](BENCHMARK.md) · [License](LICENSE.txt)
 
-**v1.5.3:** 80,343 bytes · SHA-256 `A38A94AE072E699845FAEB39FD1836CC6F0E88173B3F7C6D78293A2AA60F6E10`
+**v1.5.4:** 81,453 bytes · SHA-256 `918ED3D95729F8E7B6723FACC807F341BDD26574750C995DE7E7EB157B7D9D09`
 
-## What’s new in v1.5.3
+## What’s new in v1.5.4
 
-- **Status/reset fixed:** `/feweroc-reset` now starts at zero and its report
-  prompt is excluded from counters, so an immediate `/feweroc-status` shows zero
-  until new requests arrive. Status/reset report prompts no longer add a
-  full-history routing delta.
-- **More useful status summary:** reports estimated tokens saved, percent of
-  baseline on optimized requests, average saved per optimized request, shared
-  counter scope, and top span contributors. Counters are serialized on persist
-  so an older write cannot overwrite a reset.
-- **Includes all changes since v1.5.1, including the v1.5.2 compatibility fix:**
-  local tool results carrying `providerMetadata` are eligible again;
-  provider-owned results are protected by `providerExecuted === true` or
-  non-null `native` metadata. Cache hints and opaque content remain protected.
-  (v1.5.2 was not published separately; its changes are included in v1.5.3.)
-- **Validation on v1.5.3:** 60/60 tests; deterministic benchmark 60.49% (7
-  scenarios, 0 observed request-growth violations); replay 57.6% serialized-byte
-  reduction.
+v1.5.4 includes **all changes since v1.5.1**; v1.5.2 and v1.5.3 were not
+published separately and their fixes are folded into this release.
+
+- **Large-context deadline fix:** the internal token estimator was rewritten to
+  an equivalent manual scanner (verified identical on 5,057 sample texts), making
+  large-context routing several times faster. The cooperative candidate-generation
+  budget is now **1,500 ms** (was 400 ms), and a request that has already passed
+  the whole-request admission gate is applied instead of being discarded for
+  exceeding the deadline after the gate was computed.
+- **Status/reset fixes:** `/feweroc-reset` starts at zero and stays at zero until
+  real requests arrive; status/reset report prompts are excluded from counters;
+  stats writes are snapshotted and serialized; status reports estimated savings,
+  percent of baseline, average per optimized request, and top contributors.
+- **Includes the provider-metadata protection fix:** local tool results carrying
+  `providerMetadata` are eligible again; provider-owned results are protected by
+  `providerExecuted === true` or non-null `native` metadata. Cache hints and
+  opaque content remain protected.
+- **Validation on v1.5.4:** **61/61 tests**; deterministic benchmark **60.49%**
+  (7 scenarios, 0 observed request-growth violations); replay **57.6%**
+  serialized-byte reduction.
 
 ## Live evidence (validated on the v1.5.1 build)
 
 **The 2,240-episode live matrix was measured on v1.5.1 (`F8A8E4…`), not rerun on
-v1.5.3.** v1.5.3 includes all changes since v1.5.1 (the v1.5.2 protection fix and
-v1.5.3 status/reset fixes), not optimization logic or provider-call behavior.
+v1.5.4.** v1.5.4 includes all changes since v1.5.1, not optimization logic or
+provider-call behavior.
 
 **2,240 live coding episodes** across two tested model families, two suites, and
 four independent sets per suite/model. **813,202,056 provider-reported tokens
@@ -59,7 +63,7 @@ unreliable for Nemotron. Full tables: [benchmarks/RESULTS-v151.md](benchmarks/RE
 
 ## Install
 
-1. [Download `feweroc.js`](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.3/feweroc.js).
+1. [Download `feweroc.js`](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.4/feweroc.js).
 2. Copy it to `.opencode/plugins/feweroc.js` in your project (or `~/.config/opencode/plugins/feweroc.js` for all projects).
 3. Run `/reload` in OpenCode.
 
@@ -102,7 +106,7 @@ is estimated smaller. Persisted OpenCode history is never modified.
 ## Scope and limitations
 
 - **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
-- **v1.5.3 live-matrix status:** the 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong to v1.5.1. v1.5.3 includes all changes since v1.5.1 and is verified by 60/60 tests, deterministic benchmark, and replay.
+- **v1.5.4 live-matrix status:** the 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong to v1.5.1. v1.5.4 includes all changes since v1.5.1 and is verified by 61/61 tests, deterministic benchmark, and replay.
 - **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
 - **Observed completion is not proven equivalent.** The 1.07-point difference is reported, not dismissed as sampling noise; paired outcomes were 1,019 both verified, 49 baseline-only, 37 plugin-only, and 15 neither.
 - **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.

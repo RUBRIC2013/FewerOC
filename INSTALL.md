@@ -43,10 +43,12 @@ Expected value is recorded in `SHA256SUMS.txt` and `release/MANIFEST.json`.
 Old pre-1.5 builds distributed as `feweroc.ts` could treat the mere presence of
 `providerMetadata` keys on local tool results as protection and therefore admit
 nothing. v1.5.2 fixed that (`providerExecuted === true` or non-null `native`
-metadata is the protection trigger); v1.5.3 fixes status/reset accounting so
-`/feweroc-reset` starts at zero and status report prompts do not add counters.
-Confirm the new file's first line starts with `/*! FewerOC 1.5.3` and its
-SHA-256 matches `SHA256SUMS.txt` / `release/MANIFEST.json`.
+metadata is the protection trigger); v1.5.3 fixed status/reset accounting so
+`/feweroc-reset` starts at zero and status report prompts do not add counters;
+v1.5.4 fixes large-context deadline rejections (faster estimator, 1,500 ms
+cooperative budget, completed gate results applied). Confirm the new file's
+first line starts with `/*! FewerOC 1.5.4` and its SHA-256 matches
+`SHA256SUMS.txt` / `release/MANIFEST.json`.
 
 There is no migration step. Local counters continue from their previous values.
 Recovery artifacts created by older versions may be unavailable under the
