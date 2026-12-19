@@ -7,11 +7,28 @@ no settings, no telemetry, no auxiliary model calls.
 
 **Proprietary freeware — free for personal and commercial use.**
 
-[**Download feweroc.js v1.5.1**](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.1/feweroc.js) · [Install in 3 steps](#install) · [Full evidence](BENCHMARK.md) · [License](LICENSE.txt)
+[**Download feweroc.js v1.5.2**](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.2/feweroc.js) · [Install in 3 steps](#install) · [Full evidence](BENCHMARK.md) · [License](LICENSE.txt)
 
-**v1.5.1:** 78,246 bytes · SHA-256 `F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81`
+**v1.5.2:** 78,242 bytes · SHA-256 `D636594E6E60E8AA16C21C3C4CC94BE3EA6EC3A777120F99B7725DEF188C5E82`
 
-## Measured on the shipped build
+## What’s new in v1.5.2
+
+**Compatibility fix for providers that attach `providerMetadata` to every tool result.**
+v1.5.1 treated any non-null `providerMetadata` as protected, which could block all
+admissions on some providers. v1.5.2 protects provider-owned results by the
+semantic `providerExecuted === true` flag (plus non-null `native` metadata and
+cache hints) instead of mere metadata presence. Local tool results are eligible
+again.
+
+- **Tests:** 59/59 pass, including regression coverage for provider metadata.
+- **Deterministic benchmark on v1.5.2:** 60.49% estimated reduction, 7 scenarios, 0 observed request-growth violations.
+- **Replay on v1.5.2:** 57.6% serialized-byte reduction.
+
+## Live evidence (validated on the v1.5.1 build)
+
+**The 2,240-episode live matrix was measured on v1.5.1 (`F8A8E4…`), not rerun on
+v1.5.2.** v1.5.2 changes only the tool-result protection predicate and
+version/banner; no optimization logic or provider-call behavior changed.
 
 **2,240 live coding episodes** across two tested model families, two suites, and
 four independent sets per suite/model. **813,202,056 provider-reported tokens
@@ -36,13 +53,17 @@ unreliable for Nemotron. Full tables: [benchmarks/RESULTS-v151.md](benchmarks/RE
 
 ## Install
 
-1. [Download `feweroc.js`](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.1/feweroc.js).
+1. [Download `feweroc.js`](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.2/feweroc.js).
 2. Copy it to `.opencode/plugins/feweroc.js` in your project (or `~/.config/opencode/plugins/feweroc.js` for all projects).
 3. Run `/reload` in OpenCode.
 
 No `npm install`, no config file, no account. OpenCode still needs whatever
 connectivity and provider credentials its configured model requires; FewerOC
 itself makes no network calls.
+
+**Upgrading from a pre-1.5 build?** Remove any old `feweroc.ts` file from
+`.opencode/plugins/` (and global plugin folders) before installing `feweroc.js`.
+Do not leave both files in place. See [INSTALL.md](INSTALL.md#upgrade).
 
 ## Why it works
 
@@ -62,6 +83,7 @@ is estimated smaller. Persisted OpenCode history is never modified.
 ## Scope and limitations
 
 - **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
+- **v1.5.2 live-matrix status:** the 2,240-episode live matrix was not rerun for v1.5.2; those numbers belong to v1.5.1. v1.5.2 is verified by unit/integration tests, deterministic benchmark, and replay.
 - **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
 - **Observed completion is not proven equivalent.** The 1.07-point difference is reported, not dismissed as sampling noise; paired outcomes were 1,019 both verified, 49 baseline-only, 37 plugin-only, and 15 neither.
 - **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.
@@ -85,7 +107,7 @@ reproduced by a third party.
 | [FAQ.md](FAQ.md) | Common questions and limits |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 28-component design, protections, fidelity boundaries |
 | [BENCHMARK.md](BENCHMARK.md) | Results, methodology, operational figures, limitations |
-| [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md) | Full v1.5.1 per-category tables |
+| [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md) | Full v1.5.1 live per-category tables |
 | [benchmarks/REPRODUCE.md](benchmarks/REPRODUCE.md) | Recompute statistics and reproduce runs |
 | [repro/README.md](repro/README.md) | Fixtures, prompts, harness, replay |
 | [COMPETITIVE.md](COMPETITIVE.md) | Competitive scope |

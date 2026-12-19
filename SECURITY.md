@@ -5,11 +5,17 @@
 | Version | Status |
 |---|---|
 | 1.5.x | Current release line |
-| ≤ 1.4.x | Superseded; upgrade to 1.5.1 or later |
+| ≤ 1.4.x | Superseded; upgrade to 1.5.2 or later |
 
 ## Release note
 
-**1.5.1** is a validation and documentation release: version/banner and embedded
+**1.5.2** is a compatibility fix for provider metadata protection: local tool
+results carrying `providerMetadata` are eligible again; provider-owned results
+are protected by `providerExecuted === true` or non-null `native` metadata,
+while cache hints and opaque content remain protected. The 2,240-episode live
+matrix was not rerun for 1.5.2 and remains attributed to the 1.5.1 build.
+
+**1.5.1** was a validation and documentation release: version/banner and embedded
 license notice updated; no optimization-logic changes relative to 1.5.0.
 
 ## Corrections in 1.5.0
@@ -87,6 +93,11 @@ free, independently maintained product with no formal SLA.
   exception occurs during the apply loop, it is caught and FewerOC's own tools
   are stripped, but replacements already applied are not guaranteed to be
   rolled back.
+- **Provider-owned results.** Tool-result parts with `providerExecuted === true`
+  or non-null `native` metadata are treated as provider-owned and protected;
+  cache-hinted parts and opaque media/file content are also protected.
+  `providerMetadata` alone on a local tool result is not a protection trigger
+  (1.5.2 fix); `providerMetadata` is preserved on replaced local parts.
 - **Data-fidelity boundaries.** JSON compaction uses
   `JSON.parse`/`JSON.stringify` and schema-once rows. It is not lossless for
   duplicate keys, integers outside the IEEE-754 safe range, high-precision
@@ -122,7 +133,7 @@ free, independently maintained product with no formal SLA.
   dev-only toolchain reported 1 high and 15 moderate findings in development
   packages that are not shipped in the artifact. No new CVE scan of the
   development toolchain was run specifically for the 1.5.1
-  documentation/validation release.
+  documentation/validation release or the 1.5.2 compatibility fix.
 - Concurrent multi-session behavior was exercised in a 3-session, 330-request
   compression-heavy soak, but not under production load or adversarial
   concurrency.

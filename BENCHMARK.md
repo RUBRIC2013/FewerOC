@@ -1,5 +1,11 @@
 # Benchmark results and methodology
 
+> **Build attribution:** the 2,240-episode live matrix below was measured on
+> **v1.5.1** (`feweroc.js`, 78,246 bytes, SHA-256 `F8A8E4…`). It was not rerun
+> on v1.5.2. v1.5.2 is a targeted compatibility fix for tool-result protection
+> and was verified with unit/integration tests, the deterministic benchmark,
+> and black-box replay.
+
 All live-matrix figures below were recomputed from the raw v1.5.1 episode
 records shipped in [`benchmarks/data/v151/`](benchmarks/data/v151/) using
 [`benchmarks/verification/verify-v151.mjs`](benchmarks/verification/verify-v151.mjs).
@@ -18,7 +24,8 @@ paired outcomes, and median/mean execution times.
 | Pricing basis (estimates) | DeepSeek: input $0.06/M, cache read $0.015/M, output $0.18/M. Nemotron: input $0.06/M, cache read $0.03/M, output $0.16/M |
 | Measurement | Provider-reported `step_finish` token totals per episode |
 | Verification | Functional verification executed after each run (project tests or injected greenfield acceptance tests; records pass/fail, not every episode passed) |
-| Distributed artifact | v1.5.1 `feweroc.js`, SHA-256 `F8A8E4…` (78,246 bytes) |
+| Live-matrix artifact | v1.5.1 `feweroc.js`, SHA-256 `F8A8E4…` (78,246 bytes) |
+| Current release artifact | v1.5.2 `feweroc.js`, SHA-256 `D636594E…` (78,242 bytes); compatibility fix, not live-matrix rerun |
 
 ## Matrix
 
@@ -74,14 +81,14 @@ the internal interval estimator, cross-checked with a bytes/4 estimator.
 |---|---:|
 | Scenarios | **7** |
 | Estimated tokens, baseline | 3,060,657 |
-| Estimated tokens, plugin | 1,209,354 |
+| Estimated tokens, plugin (v1.5.2) | 1,209,349 |
 | Estimated reduction | **60.49%** (60.5%) |
 | Bytes reduction, captured requests | 57.5% (8,749,055 → 3,717,183) |
 | Request-growth violations under the estimator | **0** |
 
 The black-box replay tool (`repro/replay-offline.mjs`) measures serialized hook
 events rather than the raw captured-request byte totals: it reports 57.6%
-(8,733,255 → 3,701,383) on the v1.5.1 artifact. This benchmark measures the
+(8,733,255 → 3,701,383) on the v1.5.2 artifact. This benchmark measures the
 maximum effect on fixed request streams; it is not a whole-task savings claim,
 and its token counts are estimator-based, not provider-reported.
 

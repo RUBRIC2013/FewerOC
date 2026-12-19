@@ -1,5 +1,10 @@
 # Reproduce the evidence
 
+> **Build attribution:** the live matrix in `benchmarks/data/v151/` was measured
+> on v1.5.1 (`F8A8E4…`). v1.5.2 is a compatibility fix for provider metadata
+> protection and was verified with 59/59 tests, the deterministic benchmark
+> (60.49%), and replay (57.6% bytes), not a new live matrix.
+
 ## 1. Verify the artifact
 
 Download `feweroc.js` and `SHA256SUMS.txt` from the same GitHub Release.
@@ -16,7 +21,7 @@ shasum -a 256 feweroc.js
 Compare the hash with the `feweroc.js` entry in `SHA256SUMS.txt`. The expected
 hash is also recorded in [`release/MANIFEST.json`](../release/MANIFEST.json).
 
-## 2. Recompute the v1.5.1 two-model statistics
+## 2. Recompute the v1.5.1 two-model live statistics
 
 ```sh
 node benchmarks/verification/verify-v151.mjs
@@ -45,7 +50,7 @@ The public reproduction pack is in [`../repro/`](../repro/README.md):
 - `prompts.json` contains the exact prompts and suite membership.
 - `run-ab.mjs` is the sanitized A/B harness.
 - `acceptance/` contains the hidden greenfield acceptance tests.
-- `offline-requests.json` + `replay-offline.mjs` reproduce the deterministic request replay.
+- `offline-requests.json` + `replay-offline.mjs` reproduce the deterministic request replay (rerun on v1.5.2: 57.6% bytes; `benchmarks/data/offline.json` records the 60.49% estimator totals).
 
 The interruption/rerun evidence for Nemotron material sets 3–4 is in
 `benchmarks/data/v151/incident/`.

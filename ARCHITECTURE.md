@@ -126,6 +126,13 @@ mathematical proof against every provider tokenizer or serializer.**
   search grouping, revision/write folds, read omission, web extraction). They
   do not block byte-identical duplicate/subset pointers, JSON compaction, or
   shell normalization.
+- Tool-result parts are treated as provider-owned and protected when
+  `providerExecuted === true` or non-null `native` metadata is present;
+  cache-hinted parts (`cache` non-null/non-empty) are also protected. A
+  `providerMetadata` value alone on a local tool result is **not** a protection
+  trigger (v1.5.2 compatibility fix); `providerMetadata` is preserved on
+  replaced local parts. Opaque content (media/file parts, non-string errors,
+  unknown result types) remains protected.
 - Shell head/tail omission and search grouping retain lines matching
   diagnostic patterns (errors, warnings, locations, expected/got values,
   codes, exit status). This is text-pattern based and is **not** a formal

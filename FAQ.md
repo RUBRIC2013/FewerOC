@@ -1,5 +1,20 @@
 # Frequently asked questions
 
+**What changed in v1.5.2?**
+v1.5.2 fixes a protection bug that could block all admissions on providers that
+attach `providerMetadata` to every tool result. Provider-owned results are now
+protected by `providerExecuted === true` or non-null `native` metadata; cache
+hints and opaque content remain protected. Local results with `providerMetadata`
+are eligible again. The 2,240-episode live matrix was not rerun for v1.5.2; those
+numbers belong to the v1.5.1 build. v1.5.2 passes 59/59 tests, the deterministic
+benchmark (60.49%), and the black-box replay (57.6% byte reduction).
+
+**I upgraded from an old build and still see zero admissions. What should I check?**
+Remove old `feweroc.ts` files from `.opencode/plugins/` (project and global) and
+make sure only v1.5.2 `feweroc.js` is installed. Pre-1.5 builds used a different
+filename and could treat metadata key presence as protection. Confirm the first
+line starts with `/*! FewerOC 1.5.2` and the SHA-256 matches `SHA256SUMS.txt`.
+
 **Will it change what the model sees incorrectly?**
 It changes views of old tool results in the outgoing request; persisted OpenCode
 history is never modified, and user messages and tool-call pairings are never
@@ -117,8 +132,9 @@ disable FewerOC entirely, remove the file.
 Nothing. Free for personal and commercial use.
 
 **Which OpenCode version?**
-Validated on v2.5.1. v2.5+ is expected but unverified; future versions are not
-claimed.
+Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.2 is a compatibility fix tested
+against the same OpenCode plugin schema. v2.5+ is expected but unverified;
+future versions are not claimed.
 
 **Does FewerOC guarantee lower bills?**
 No. It reduces estimated request size and measured pooled tokens on the tested

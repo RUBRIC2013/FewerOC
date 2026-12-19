@@ -35,8 +35,17 @@ Expected value is recorded in `SHA256SUMS.txt` and `release/MANIFEST.json`.
 
 ## Upgrade
 
-1. Replace the old `feweroc.js` with the new file.
+1. Remove any old `feweroc.ts` file from `.opencode/plugins/` (project and global
+   plugin folders), and replace the old `feweroc.js` with the new file. Do not
+   leave both files installed.
 2. `/reload`.
+
+Old pre-1.5 builds distributed as `feweroc.ts` could treat the mere presence of
+`providerMetadata` keys on local tool results as protection and therefore admit
+nothing. v1.5.2 fixes that (`providerExecuted === true` or non-null `native`
+metadata is the protection trigger). Confirm the new file's first line starts
+with `/*! FewerOC 1.5.2` and its SHA-256 matches `SHA256SUMS.txt` /
+`release/MANIFEST.json`.
 
 There is no migration step. Local counters continue from their previous values.
 Recovery artifacts created by older versions may be unavailable under the

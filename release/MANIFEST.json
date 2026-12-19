@@ -1,14 +1,14 @@
 {
   "product": "FewerOC",
   "category": "Automated token-economy engine for OpenCode",
-  "version": "1.5.1",
-  "releaseDate": "2026-12-17",
+  "version": "1.5.2",
+  "releaseDate": "2026-12-18",
   "distributionModel": "Proprietary freeware",
   "license": "FewerOC Proprietary Freeware License (see LICENSE.txt); sole license, no prior public grant",
   "artifact": {
     "file": "feweroc.js",
-    "sizeBytes": 78246,
-    "sha256": "F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81",
+    "sizeBytes": 78242,
+    "sha256": "D636594E6E60E8AA16C21C3C4CC94BE3EA6EC3A777120F99B7725DEF188C5E82",
     "format": "ESM JavaScript, single file",
     "runtimeImports": ["node:fs/promises", "node:path", "node:crypto"],
     "minified": false,
@@ -18,20 +18,26 @@
     "historicalEvidenceBuild": {
       "version": "1.3.2",
       "sha256": "B20F39155F5909BF491147CCAADC5BAFED0C6C9DBFF1B8B11FBC5787FA178673",
-      "note": "Earlier 1,120-episode evidence; retained for provenance only, not used for the v1.5.1 headline."
+      "note": "Earlier 1,120-episode evidence; retained for provenance only, not used for the v1.5.1 live headline."
+    },
+    "liveValidationBuild": {
+      "version": "1.5.1",
+      "sizeBytes": 78246,
+      "sha256": "F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81",
+      "note": "The 2,240-episode live matrix was measured on this build. v1.5.2 was not rerun through the live matrix; live-matrix evidence remains attributed to this artifact."
     },
     "finalArtifactChanges": [
       "v1.5.0: recovery authorization bound to host session and project; aggregate memory limits; durable retention bounds; path containment; fidelity fixes",
       "v1.5.1: version/banner and validation release only; no optimization-logic changes",
+      "v1.5.2: local tool results carrying providerMetadata are no longer protected solely by metadata presence; protection uses providerExecuted === true or non-null native metadata; cache hints and opaque content remain protected",
       "Embedded license notice in artifact header"
     ],
     "verificationOnFinalArtifact": {
-      "unitIntegrationTests": "58/58 pass",
-      "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0 },
-      "behaviorComparison": "Identical request sequences: 5 of 7 scenarios identical in estimated tokens; 2 differ by 1 and 3 estimated tokens (estimator rounding). No optimization-behavior change.",
-      "soak": { "sessions": 3, "turnsPerSession": 110, "requests": 330, "admissions": 240, "authorizedRecoveries": 22, "crossSessionDenials": 30, "exceptions": 0, "routeMsAvg": 26.64, "routeMsMax": 51.1, "heapGrowthMB": 2.7 },
-      "artifactBlackBoxTest": "pass",
-      "cleanProfileInstallDrill": "pass"
+      "unitIntegrationTests": "59/59 pass",
+      "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209349 },
+      "replay": { "serializedBytesBefore": 8733255, "serializedBytesAfter": 3701383, "byteReductionPct": 57.6 },
+      "metadataProtectionRegression": "providerMetadata-only local results admitted; providerExecuted=true and native metadata protected; cache hints protected",
+      "behaviorComparison": "v1.5.2 deterministic replay differs from v1.5.1 only by newly eligible spans: total plugin estimate 1,209,349 vs 1,209,354 (existing-long +1, log-heavy -6 estimated tokens); 0 request-growth violations."
     }
   },
   "validatedEnvironment": {
@@ -41,6 +47,7 @@
     "models": ["deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731", "deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning"]
   },
   "evidence": {
+    "liveValidationBuild": "1.5.1 (F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81)",
     "liveEpisodes": 2240,
     "tokensMeasured": 813202056,
     "baseTokens": 505956460,
@@ -67,8 +74,8 @@
         "combined": { "episodes": 1120, "baseTokens": 394566124, "pluginTokens": 228420430, "pooledSavingsPct": 42.11, "ci95": [24.928, 49.352] }
       }
     },
-    "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209354, "capturedBytesBase": 8749055, "capturedBytesPlugin": 3717183, "capturedBytesReductionPct": 57.51, "replayBytesReductionPct": 57.6 },
-    "unitTests": 58
+    "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209349, "capturedBytesBase": 8749055, "capturedBytesPlugin": 3717183, "capturedBytesReductionPct": 57.51, "replayBytesReductionPct": 57.6 },
+    "unitTests": 59
   },
   "build": {
     "command": "npm run build:dist",

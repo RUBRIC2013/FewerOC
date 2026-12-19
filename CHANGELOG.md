@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.2 — provider metadata protection compatibility fix
+
+- Fixed over-protection of local tool results: `providerMetadata` attached to
+  every tool-result part no longer marks the span protected. Provider-owned
+  results are protected by `providerExecuted === true` or non-null `native`
+  metadata; cache hints, opaque media/file content, non-string errors, and
+  unknown result types remain protected. `providerMetadata` is preserved on
+  replaced local parts.
+- Added regression tests for `providerMetadata`-only local results,
+  `providerExecuted: true`, and `native` metadata. Tests: **59/59 pass**.
+- Deterministic benchmark on v1.5.2: **60.49%** estimated reduction, 7
+  scenarios, 0 observed request-growth violations. Replay: 57.6% serialized-byte
+  reduction.
+- Artifact version/banner updated; banner encoding corrected to UTF-8 em dash.
+- The 2,240-episode live matrix was **not rerun** for v1.5.2; live evidence
+  remains attributed to v1.5.1 (`F8A8E4…`).
+- Upgrade note: remove old pre-1.5 `feweroc.ts` files before installing
+  `feweroc.js`.
+
 ## 1.5.1 — validation and documentation release
 
 - No optimization-logic changes; version/banner and embedded license notice
