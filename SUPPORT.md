@@ -19,7 +19,7 @@ through GitHub private vulnerability reporting, not public issues.
 ## Issue template
 
 ```
-FewerOC version:            (e.g. 1.5.4)
+FewerOC version:            (e.g. 1.5.5)
 Artifact SHA-256:           (from SHA256SUMS.txt)
 OpenCode version:           (e.g. 2.5.1)
 Operating system:           (e.g. Windows 11 23H2)

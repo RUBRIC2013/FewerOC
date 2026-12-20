@@ -1,21 +1,89 @@
 # FewerOC — Spend fewer tokens. Get more out of OpenCode.
 
-FewerOC is a zero-configuration OpenCode plugin that reduces the redundant
-context coding agents re-send on every request — verbose logs, superseded file
-reads, bulky JSON, duplicate tool results. One file, zero runtime dependencies,
-no settings, no telemetry, no auxiliary model calls.
+**FewerOC trims redundant old tool output from each OpenCode request — logs,
+superseded reads, bulky JSON, duplicate results — so you stop paying to re-send
+context the model has already seen.** One file, zero config, no telemetry, no
+auxiliary model calls.
 
-**Proprietary freeware — free for personal and commercial use.**
+[![Free for personal and commercial use](https://img.shields.io/badge/license-proprietary%20freeware-blue)](LICENSE.txt)
+[![OpenCode v2.5.1 validated](https://img.shields.io/badge/OpenCode-v2.5.1%20validated-brightgreen)](BENCHMARK.md)
+[![Listed in awesome-ai-plugins](https://img.shields.io/badge/awesome--ai--plugins-listed-blue)](https://github.com/hashgraph-online/awesome-ai-plugins)
+[![Listed in awesome-ai-coding-tools](https://img.shields.io/badge/awesome--ai--coding--tools-listed-blue)](https://github.com/launchapp-dev/awesome-ai-coding-tools)
 
-[**Download feweroc.js v1.5.4**](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.4/feweroc.js) · [Install in 3 steps](#install) · [Full evidence](BENCHMARK.md) · [License](LICENSE.txt)
+**Free for personal and commercial use · No telemetry · OpenCode V2**
 
-**v1.5.4:** 81,453 bytes · SHA-256 `918ED3D95729F8E7B6723FACC807F341BDD26574750C995DE7E7EB157B7D9D09`
+## Install in one command
 
-## What’s new in v1.5.4
+```sh
+opencode plugin add feweroc
+```
 
-v1.5.4 includes **all changes since v1.5.1**; v1.5.2 and v1.5.3 were not
-published separately and their fixes are folded into this release.
+Run `/reload` if OpenCode is already open. Prefer a single file? [Download
+`feweroc.js` v1.5.5](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.5/feweroc.js),
+copy it to `.opencode/plugins/feweroc.js`, and `/reload`. Manual install and
+checksum steps are in [INSTALL.md](INSTALL.md).
 
+No account, no config file, no build step. OpenCode still needs whatever
+connectivity and provider credentials its configured model requires; FewerOC
+itself makes no network calls.
+
+## See it work
+
+Example from a fresh v1.5.5 live validation run — a medium Node project with a
+900-line test log and six model requests:
+
+```text
+After /feweroc-reset                    After the task (/feweroc-status)
+requests seen=0                         requests seen=6 · optimized=4 (66.7%)
+estimated tokens saved≈0                estimated tokens saved≈68,292
+                                        (54.6% of baseline on optimized requests)
+```
+
+`/feweroc-status` shows a local, same-request estimate of what FewerOC saved
+since your last reset. It takes one command to see your own number.
+
+## Why it works
+
+On every model request, a deterministic local router proposes smaller views of
+old, completed tool results — collapsed logs, declaration skeletons for old
+source reads, JSON compaction for safe values, folded superseded reads,
+deduplicated results. A single admission gate recounts the entire candidate
+request (including handles, recovery schema, and options) and commits only when
+it is estimated smaller. Persisted OpenCode history is never modified.
+
+- **Verified recovery where handles exist:** omission views that create handles carry a digest-verified `fw_…` handle; `feweroc_expand` returns original lines (16,000-character cap per range with continuation), a line range, or up to eight ranges while the artifact is authorized and unexpired.
+- **Honest boundaries:** superseded-history folds, ANSI/progress stripping, repetition culling, and JSON compaction create no handles. JSON compaction is not lossless for duplicate keys, integers beyond IEEE-754 safe range, high-precision decimals, exponent/trailing-zero forms, or negative zero. See [ARCHITECTURE.md](ARCHITECTURE.md#fidelity-and-recovery-boundaries).
+- **Diagnostics are pattern-retained:** shell/log omission and search grouping keep errors, warnings, locations, and expected/got values by text pattern; this is not a formal guarantee for every format.
+- **No standing overhead when idle:** no tool schemas, handles, or system text are added when nothing is admitted (unit-tested; not a byte-for-byte wire proof for every OpenCode build).
+- **Recovery is session/project-bound; suspension counters are shared** across sessions in the same profile.
+
+## Limits
+
+Read this before relying on the numbers. Full detail is in
+[BENCHMARK.md](BENCHMARK.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
+
+- **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
+- **Live-matrix build:** the 2,240-episode live matrix was measured on **v1.5.1** (`F8A8E4…`), not rerun on v1.5.5. v1.5.5 includes all changes since v1.5.1 and is verified by 62/62 tests, deterministic benchmark, and replay.
+- **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
+- **Observed completion is not proven equivalent.** The −1.07 percentage-point difference is reported, not dismissed as sampling noise; no formal equivalence test was performed.
+- **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.
+- **No prompt-cache guarantee:** views are deterministic per request, but transforming an older span can change the request prefix from that point.
+- **Monetary figures are estimates** from recorded provider list prices, not invoices.
+- **Small tasks can be intentionally untouched**; some general-suite small-task categories are negative, and Greenfield XL is unreliable for Nemotron.
+- **Interruption disclosed:** Nemotron material set 4 hit zero-token provider failures when credits were exhausted, and set 3 was contaminated at the end; sets 3–4 were rerun after funds were restored, sets 1–2 were kept. Interrupted batches were replaced, not trimmed, so no episodes were excluded from the final retained matrix. Available rerun markers and logs are in [benchmarks/data/v151/incident/](benchmarks/data/v151/incident/README.md).
+- **Security review is internal**, not independent; the evidence has not been independently reproduced by a third party.
+
+## What's new in v1.5.5
+
+v1.5.5 includes **all changes since v1.5.1**; v1.5.2–v1.5.4 were internal builds
+folded into this release.
+
+- **Large-context risk-floor fix:** the omission risk floor now scales with the
+  mutable envelope being changed (3% for long sessions, 6% for sessions under 16
+  spans), not the whole request. Previously a huge context with a small
+  compressible tool output could never clear the floor (for example 3% of a
+  2.3M-token request = 70k tokens required while the compressible span was only
+  ~8k), so every candidate became `below_threshold`.
 - **Large-context deadline fix:** the internal token estimator was rewritten to
   an equivalent manual scanner (verified identical on 5,057 sample texts), making
   large-context routing several times faster. The cooperative candidate-generation
@@ -30,14 +98,14 @@ published separately and their fixes are folded into this release.
   `providerMetadata` are eligible again; provider-owned results are protected by
   `providerExecuted === true` or non-null `native` metadata. Cache hints and
   opaque content remain protected.
-- **Validation on v1.5.4:** **61/61 tests**; deterministic benchmark **60.49%**
+- **Validation on v1.5.5:** **62/62 tests**; deterministic benchmark **60.49%**
   (7 scenarios, 0 observed request-growth violations); replay **57.6%**
   serialized-byte reduction.
 
 ## Live evidence (validated on the v1.5.1 build)
 
 **The 2,240-episode live matrix was measured on v1.5.1 (`F8A8E4…`), not rerun on
-v1.5.4.** v1.5.4 includes all changes since v1.5.1, not optimization logic or
+v1.5.5.** v1.5.5 includes all changes since v1.5.1, not optimization logic or
 provider-call behavior.
 
 **2,240 live coding episodes** across two tested model families, two suites, and
@@ -61,35 +129,6 @@ token consumption. Quote the per-model range (29.2%–42.1%) when naming a model
 Some general-suite small-task categories are negative, and Greenfield XL is
 unreliable for Nemotron. Full tables: [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md).
 
-## Install
-
-1. [Download `feweroc.js`](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.4/feweroc.js).
-2. Copy it to `.opencode/plugins/feweroc.js` in your project (or `~/.config/opencode/plugins/feweroc.js` for all projects).
-3. Run `/reload` in OpenCode.
-
-No `npm install`, no config file, no account. OpenCode still needs whatever
-connectivity and provider credentials its configured model requires; FewerOC
-itself makes no network calls.
-
-**Upgrading from a pre-1.5 build?** Remove any old `feweroc.ts` file from
-`.opencode/plugins/` (and global plugin folders) before installing `feweroc.js`.
-Do not leave both files in place. See [INSTALL.md](INSTALL.md#upgrade).
-
-## Why it works
-
-On every model request, a deterministic local router proposes smaller views of
-old, completed tool results: collapsed logs, declaration skeletons for old source
-reads, JSON compaction for safe values, folded superseded reads, and
-deduplicated results. A single admission gate recounts the entire candidate
-request — handles, recovery schema, options included — and admits it only if it
-is estimated smaller. Persisted OpenCode history is never modified.
-
-- **Handle-bearing recovery:** omission views that create handles carry a digest-verified `fw_…` handle; `feweroc_expand` returns digest-verified original lines (16,000-character cap per range with continuation), a line range, or up to eight ranges while the artifact is authorized and unexpired.
-- **Boundaries are documented:** superseded-history folds are self-reconstructing from a later read and carry no handle; ANSI/progress stripping, repetition culling, and JSON compaction also create no handles. JSON compaction is not lossless for duplicate keys, integers beyond IEEE-754 safe range, high-precision decimals, exponent/trailing-zero forms, or negative zero. See [ARCHITECTURE.md](ARCHITECTURE.md#fidelity-and-recovery-boundaries).
-- **Diagnostics are pattern-retained:** shell/log omission and search grouping retain errors, warnings, locations, and expected/got values by text pattern; this is not a formal guarantee for every format.
-- **No standing overhead when idle:** no tool schemas, handles, or system text are added when nothing is admitted (unit-tested; not a byte-for-byte wire proof for every OpenCode build).
-- **Session/project isolation for recovery:** recovery artifacts are bound to the session and project that produced them. Reducer-suspension counters are shared local plugin state, not per-session.
-
 ## Status and reset commands
 
 - `/feweroc-status` shows a local estimate since the last reset: requests seen,
@@ -103,17 +142,6 @@ is estimated smaller. Persisted OpenCode history is never modified.
 - Figures are conservative same-request estimates from the internal estimator,
   not provider-reported token counts or whole-task guarantees.
 
-## Scope and limitations
-
-- **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
-- **v1.5.4 live-matrix status:** the 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong to v1.5.1. v1.5.4 includes all changes since v1.5.1 and is verified by 61/61 tests, deterministic benchmark, and replay.
-- **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
-- **Observed completion is not proven equivalent.** The 1.07-point difference is reported, not dismissed as sampling noise; paired outcomes were 1,019 both verified, 49 baseline-only, 37 plugin-only, and 15 neither.
-- **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.
-- **No prompt-cache guarantee:** views are deterministic per request, but transforming an older span can change the request prefix from that point.
-- **Monetary figures are estimates** from recorded provider list prices, not invoices.
-- **Interruption disclosed:** Nemotron material set 4 hit zero-token provider failures when credits were exhausted, and set 3 was contaminated at the end; sets 3–4 were rerun after funds were restored, sets 1–2 were kept. Interrupted batches were replaced, not trimmed, so no episodes were excluded from the final retained matrix. Available rerun markers and logs are in [benchmarks/data/v151/incident/](benchmarks/data/v151/incident/README.md).
-
 ## Reproducibility
 
 Fixtures, exact prompts, the sanitized A/B harness, acceptance tests, raw episode
@@ -121,6 +149,9 @@ records, captured deterministic requests, a black-box replay tool, and statistic
 verifiers are published in [repro/](repro/README.md) and
 [benchmarks/](benchmarks/). The experiments have not been independently
 reproduced by a third party.
+
+Artifact to verify: `feweroc.js` v1.5.5, 81,459 bytes, SHA-256
+`4E06B574412987384578EB1CB28DC5F16CB30FB1DC641F989421E251578504A9`.
 
 ## Documentation
 
@@ -141,6 +172,8 @@ reproduced by a third party.
 | [release/RELEASE_NOTES.md](release/RELEASE_NOTES.md) | This release |
 
 ---
+
+**If FewerOC saved you tokens, a star helps others find it: [⭐ Star RUBRIC2013/FewerOC](https://github.com/RUBRIC2013/FewerOC).**
 
 *FewerOC is an independent project, not affiliated with or endorsed by OpenCode
 or any model provider. Benchmark figures describe the validated environment and

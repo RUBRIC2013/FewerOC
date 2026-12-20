@@ -1,16 +1,23 @@
-# FewerOC 1.5.4 — release notes
+# FewerOC 1.5.5 — release notes
 
 **Proprietary freeware — free for personal and commercial use.**
 
 This release includes **all changes since v1.5.1**: the v1.5.2 provider-metadata
-protection fix, v1.5.3 status/reset fixes, and v1.5.4 large-context deadline and
-estimator performance fixes. v1.5.2 and v1.5.3 were not published separately.
+protection fix, v1.5.3 status/reset fixes, v1.5.4 large-context deadline and
+estimator performance fixes, and the v1.5.5 risk-floor fix. v1.5.2–v1.5.4 were
+internal builds folded into this release.
 
-- Artifact: `feweroc.js`, **81,453 bytes**
-- SHA-256: `918ED3D95729F8E7B6723FACC807F341BDD26574750C995DE7E7EB157B7D9D09`
+- Artifact: `feweroc.js`, **81,459 bytes**
+- SHA-256: `4E06B574412987384578EB1CB28DC5F16CB30FB1DC641F989421E251578504A9`
 
 ## What changed
 
+- **Large-context risk-floor fix (v1.5.5):** the omission risk floor now scales
+  with the mutable envelope being changed (3% for sessions ≥16 spans, 6% for
+  shorter sessions), not the whole request. Previously a huge context with a
+  small compressible tool output could never clear the floor (for example 3% of
+  a 2.3M-token request = 70k tokens required while the compressible span was
+  only ~8k), so every candidate became `below_threshold`.
 - **Large-context deadline fix (v1.5.4):** the internal token estimator was
   rewritten as an equivalent manual scanner (verified identical estimates on
   5,057 sample texts), making large-context routing several times faster. The
@@ -32,11 +39,11 @@ estimator performance fixes. v1.5.2 and v1.5.3 were not published separately.
   provider-owned results are protected by `providerExecuted === true` or
   non-null `native` metadata. Cache hints, opaque media/file content, non-string
   errors, and unknown result types remain protected.
-- Version/banner updated to 1.5.4; banner encoding is UTF-8.
+- Version/banner updated to 1.5.5; banner encoding is UTF-8.
 
-## Validation on v1.5.4
+## Validation on v1.5.5
 
-- Unit/integration tests: **61/61 pass**, including a large-rewrite context
+- Unit/integration tests: **62/62 pass**, including a large-rewrite context
   regression test under the cooperative budget.
 - Deterministic benchmark: **60.49%** estimated reduction, **7 scenarios**,
   **0** observed request-growth violations under the stated estimator
@@ -45,7 +52,7 @@ estimator performance fixes. v1.5.2 and v1.5.3 were not published separately.
 
 ## Live validation evidence (v1.5.1 build)
 
-The 2,240-episode live matrix was **not rerun for v1.5.4**. Those results belong
+The 2,240-episode live matrix was **not rerun for v1.5.5**. Those results belong
 to the v1.5.1 build (`feweroc.js`, 78,246 bytes, SHA-256
 `F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81`):
 
@@ -61,7 +68,7 @@ to the v1.5.1 build (`feweroc.js`, 78,246 bytes, SHA-256
 
 ## Scope and known limitations
 
-- Live matrix: two models, **one provider (DeepInfra)**, **one OS (Windows 11)**, OpenCode v2.5.1. v1.5.4 was not rerun through the live matrix.
+- Live matrix: two models, **one provider (DeepInfra)**, **one OS (Windows 11)**, OpenCode v2.5.1. v1.5.5 was not rerun through the live matrix.
 - **No head-to-head competitor benchmark**; comparisons are against native OpenCode only. See `COMPETITIVE.md`.
 - Greenfield XL remains unreliable for Nemotron; some general-suite small-task categories are negative.
 - Admission is estimator-based, not a provider-tokenizer proof. Whole-task token or cost reductions are not guaranteed. Status figures are conservative same-request estimates, not provider-reported counts.
@@ -80,7 +87,7 @@ legal certification is claimed.
 ## Upgrading
 
 Remove any old `feweroc.ts` file from `.opencode/plugins/` (project and global
-folders), replace old `feweroc.js` with the v1.5.4 file, and run `/reload`. Do not
+folders), replace old `feweroc.js` with the v1.5.5 file, and run `/reload`. Do not
 leave both files installed. Old pre-1.5 builds could treat mere
 `providerMetadata` presence as protection and admit nothing.
 

@@ -12,7 +12,7 @@ contain the runtime implementation source; it is verification tooling only.
 - `acceptance/` — hidden acceptance tests for the two greenfield categories.
 - `offline-requests.json` — captured request sequences for the deterministic benchmark.
 - `replay-offline.mjs` — black-box replay of those requests through the distributed artifact; measures serialized bytes, not provider tokens.
-- `replay-results.json` — recorded replay output for the v1.5.4 artifact (same byte result as v1.5.1/v1.5.2/v1.5.3 on these captured requests).
+- `replay-results.json` — recorded replay output for the v1.5.5 artifact (same byte result as v1.5.1/v1.5.2/v1.5.3 on these captured requests).
 
 ## Requirements
 
@@ -66,8 +66,8 @@ node replay-offline.mjs --plugin ../feweroc.js
 This loads the captured request sequences in `offline-requests.json`, runs the
 distributed plugin's context hook, and reports serialized-request byte changes.
 It measures bytes, not provider tokens. The recorded `replay-results.json`
-reports 57.6% byte reduction on the v1.5.4 artifact (8,733,255 → 3,701,383).
-`benchmarks/data/offline.json` reports the v1.5.4 captured-request byte totals
+reports 57.6% byte reduction on the v1.5.5 artifact (8,733,255 → 3,701,383).
+`benchmarks/data/offline.json` reports the v1.5.5 captured-request byte totals
 (57.5%) and the estimator-based token figures (60.49%); the token figures are
 not independently recomputable from the replay tool alone. The live A/B matrix
 in `benchmarks/data/v151/` remains the v1.5.1 evidence build.

@@ -1,12 +1,18 @@
 # Frequently asked questions
 
-**What changed in v1.5.4 since v1.5.1?**
-v1.5.4 includes all changes since v1.5.1 (v1.5.2 and v1.5.3 were not published
-separately; folded into v1.5.4):
-- **Large-context deadline fix:** an equivalent faster token estimator makes
-  routing several times quicker; the cooperative candidate-generation budget is
-  now 1,500 ms; and once the admission gate has been computed the request is
-  applied instead of being discarded for exceeding the deadline after the gate.
+**What changed in v1.5.5 since v1.5.1?**
+v1.5.5 includes all changes since v1.5.1 (v1.5.2–v1.5.4 were internal builds
+folded into v1.5.5):
+- **Risk-floor fix for huge contexts:** the omission risk floor now scales with
+  the mutable envelope being changed (3% for long sessions, 6% for sessions
+  under 16 spans), not the whole request. Previously a huge context with a small
+  compressible tool output could never clear the floor and every candidate
+  became `below_threshold`.
+- **Large-context deadline fix (v1.5.4):** an equivalent faster token estimator
+  makes routing several times quicker; the cooperative candidate-generation
+  budget is now 1,500 ms; and once the admission gate has been computed the
+  request is applied instead of being discarded for exceeding the deadline after
+  the gate.
 - **Provider-metadata protection fix (from v1.5.2):** local tool results
   carrying `providerMetadata` are eligible again; provider-owned results are
   protected by `providerExecuted === true` or non-null `native` metadata.
@@ -17,22 +23,31 @@ separately; folded into v1.5.4):
   optimized request, and clearer module/rejection details.
 
 The 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong
-to the v1.5.1 build. v1.5.4 passes 61/61 tests, the deterministic benchmark
+to the v1.5.1 build. v1.5.5 passes 62/62 tests, the deterministic benchmark
 (60.49%), and black-box replay (57.6% byte reduction).
 
+**Why were all my requests rejected as `below_threshold`?**
+`below_threshold` means candidates were formed but the certified gain did not
+clear the materiality/risk floor. Before v1.5.5 the omission risk floor was 3–6%
+of the **whole request**, so a 2M-token context required 60k+ tokens of savings
+even when only ~8k tokens were compressible. v1.5.5 scales the floor to the
+mutable envelope actually being changed, so large contexts with modest but real
+compressible tool output can be admitted. Very small or marginal candidates are
+still rejected intentionally.
+
 **Why were all my large-rewrite requests rejected by `deadline`?**
-Before v1.5.4, the 400 ms budget could be exceeded while routing a large context,
+Before v1.5.5, the 400 ms budget could be exceeded while routing a large context,
 and even a request that had already passed the admission gate was rejected if
-the final deadline check fired. v1.5.4 uses a faster value-equivalent estimator,
+the final deadline check fired. v1.5.5 uses a faster value-equivalent estimator,
 raises the cooperative budget to 1,500 ms, and applies completed gate results
 instead of discarding them. If a request is still rejected by deadline, it means
 candidate generation itself did not finish within 1,500 ms.
 
 **I upgraded from an old build and still see zero admissions. What should I check?**
 Remove old `feweroc.ts` files from `.opencode/plugins/` (project and global) and
-make sure only v1.5.4 `feweroc.js` is installed. Pre-1.5 builds used a different
+make sure only v1.5.5 `feweroc.js` is installed. Pre-1.5 builds used a different
 filename and could treat metadata key presence as protection. Confirm the first
-line starts with `/*! FewerOC 1.5.4` and the SHA-256 matches `SHA256SUMS.txt`.
+line starts with `/*! FewerOC 1.5.5` and the SHA-256 matches `SHA256SUMS.txt`.
 
 **Why did `/feweroc-status` show a large number right after `/feweroc-reset`?**
 Before v1.5.3, the reset command's own report prompt re-entered the context hook
@@ -158,7 +173,7 @@ disable FewerOC entirely, remove the file.
 Nothing. Free for personal and commercial use.
 
 **Which OpenCode version?**
-Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.4 is the current compatibility,
+Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.5 is the current compatibility,
 status-accounting, and large-context release tested against the same OpenCode
 plugin schema. v2.5+ is expected but unverified; future versions are not claimed.
 

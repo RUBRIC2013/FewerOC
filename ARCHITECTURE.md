@@ -98,6 +98,13 @@ number and punctuation costs, CJK handling). The 0.80/1.22 interval is
 deliberately wide. **This is estimator-based admission accounting, not a
 mathematical proof against every provider tokenizer or serializer.**
 
+For omission-bearing candidates, the risk floor (3% of the mutable envelope, or
+6% in sessions under 16 spans) is measured against the **mutable envelope being
+changed**, not the whole request. v1.5.5 fixed this: scaling the floor by the
+whole request made it impossible to clear on large contexts where compressible
+tool output is a small fraction of total context, rejecting every candidate as
+`below_threshold`.
+
 ## Protections (exact scope)
 
 - System and user messages are never altered apart from removing FewerOC's own

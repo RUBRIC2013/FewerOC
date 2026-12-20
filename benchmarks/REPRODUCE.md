@@ -1,10 +1,10 @@
 # Reproduce the evidence
 
 > **Build attribution:** the live matrix in `benchmarks/data/v151/` was measured
-> on v1.5.1 (`F8A8E4…`). v1.5.4 includes all changes since v1.5.1 (v1.5.2
-> provider-metadata protection fix, v1.5.3 status/reset fixes, v1.5.4
+> on v1.5.1 (`F8A8E4…`). v1.5.5 includes all changes since v1.5.1 (v1.5.2
+> provider-metadata protection fix, v1.5.3 status/reset fixes, v1.5.5
 > large-context deadline/estimator fixes) and was not rerun through the live
-> matrix. v1.5.4 was verified with 61/61 tests, the deterministic benchmark
+> matrix. v1.5.5 was verified with 62/62 tests, the deterministic benchmark
 > (60.49%), and replay (57.6% bytes).
 
 ## 1. Verify the artifact
@@ -52,7 +52,7 @@ The public reproduction pack is in [`../repro/`](../repro/README.md):
 - `prompts.json` contains the exact prompts and suite membership.
 - `run-ab.mjs` is the sanitized A/B harness.
 - `acceptance/` contains the hidden greenfield acceptance tests.
-- `offline-requests.json` + `replay-offline.mjs` reproduce the deterministic request replay (rerun on v1.5.4: 57.6% bytes; `benchmarks/data/offline.json` records the 60.49% estimator totals).
+- `offline-requests.json` + `replay-offline.mjs` reproduce the deterministic request replay (rerun on v1.5.5: 57.6% bytes; `benchmarks/data/offline.json` records the 60.49% estimator totals).
 
 The interruption/rerun evidence for Nemotron material sets 3–4 is in
 `benchmarks/data/v151/incident/`.

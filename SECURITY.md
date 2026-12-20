@@ -5,17 +5,17 @@
 | Version | Status |
 |---|---|
 | 1.5.x | Current release line |
-| ≤ 1.4.x | Superseded; upgrade to 1.5.4 or later |
+| ≤ 1.4.x | Superseded; upgrade to 1.5.5 or later |
 
 ## Release note
 
-**1.5.4** fixes large-context deadline rejections: the token estimator is now a
+**1.5.5** fixes large-context deadline rejections: the token estimator is now a
 value-equivalent manual scanner, the cooperative candidate-generation budget is
 1,500 ms, and a request that has passed the whole-request gate is applied
 instead of discarded for exceeding the budget after the gate. It includes the
 1.5.3 status/reset fixes and the 1.5.2 provider-metadata protection fix
 (v1.5.2/v1.5.3 were not published separately). The 2,240-episode live matrix was
-not rerun for 1.5.4 and remains attributed to the 1.5.1 build.
+not rerun for 1.5.5 and remains attributed to the 1.5.1 build.
 
 **1.5.3** fixed status/reset accounting: status and reset report prompts are
 routed with a throwaway stats copy and cannot change counters; `/feweroc-reset`
@@ -153,7 +153,7 @@ free, independently maintained product with no formal SLA.
   packages that are not shipped in the artifact. No new CVE scan of the
   development toolchain was run specifically for the 1.5.1
   documentation/validation release, the 1.5.2 compatibility fix, the 1.5.3
-  status/reset fixes, or the 1.5.4 large-context/deadline fixes.
+  status/reset fixes, or the 1.5.5 large-context/deadline fixes.
 - Concurrent multi-session behavior was exercised in a 3-session, 330-request
   compression-heavy soak, but not under production load or adversarial
   concurrency.

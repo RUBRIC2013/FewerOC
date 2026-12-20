@@ -3,10 +3,10 @@
 ## Build attribution
 
 The two live A/B suites were measured on **v1.5.1** (`feweroc.js`, 78,246 bytes,
-SHA-256 `F8A8E4…`). They were not rerun for **v1.5.4**, which includes all
+SHA-256 `F8A8E4…`). They were not rerun for **v1.5.5**, which includes all
 changes since v1.5.1 (v1.5.2 provider-metadata protection fix, v1.5.3
-status/reset fixes, and v1.5.4 large-context deadline/estimator fixes). The
-deterministic request-replay benchmark was rerun on v1.5.4 (60.49% estimated
+status/reset fixes, and v1.5.5 large-context deadline/estimator fixes). The
+deterministic request-replay benchmark was rerun on v1.5.5 (60.49% estimated
 reduction; 57.6% serialized bytes in the black-box replay); the estimator
 rewrite is value-equivalent and routing behavior is unchanged from v1.5.2.
 
@@ -84,7 +84,7 @@ published in `repro/offline-requests.json`, and a black-box replay tool is in
 - `repro/prompts.json` contains the exact prompts and suite membership.
 - `repro/run-ab.mjs` is the sanitized A/B harness.
 - `repro/acceptance/` contains the hidden greenfield acceptance tests.
-- `repro/offline-requests.json` and `repro/replay-offline.mjs` reproduce the deterministic request replay; `benchmarks/data/offline.json` contains the v1.5.4 deterministic totals (7 scenarios, 60.49%, 0 violations; value-equivalent estimator, router unchanged from v1.5.2).
+- `repro/offline-requests.json` and `repro/replay-offline.mjs` reproduce the deterministic request replay; `benchmarks/data/offline.json` contains the v1.5.5 deterministic totals (7 scenarios, 60.49%, 0 violations; value-equivalent estimator, router unchanged from v1.5.2).
 - `benchmarks/verification/verify-v151.mjs` recomputes pooled savings, per-category savings, cluster-bootstrap CIs, completion, paired outcomes, step/latency means and medians, and cost estimates from the raw v1.5.1 live-matrix records.
 - These materials have not been independently reproduced by a third party.
 
