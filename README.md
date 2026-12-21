@@ -1,13 +1,18 @@
 # FewerOC — Spend fewer tokens. Get more out of OpenCode.
 
+<p align="center"><img src="assets/logo-512.png" width="128" alt="FewerOC logo"></p>
+
 **FewerOC trims redundant old tool output from each OpenCode request — logs,
 superseded reads, bulky JSON, duplicate results — so you stop paying to re-send
 context the model has already seen.** One file, zero config, no telemetry, no
 auxiliary model calls.
 
 [![Free for personal and commercial use](https://img.shields.io/badge/license-proprietary%20freeware-blue)](LICENSE.txt)
+[![npm](https://img.shields.io/npm/v/feweroc)](https://www.npmjs.com/package/feweroc)
 [![OpenCode v2.5.1 validated](https://img.shields.io/badge/OpenCode-v2.5.1%20validated-brightgreen)](BENCHMARK.md)
+[![Listed in HOL Registry](https://img.shields.io/badge/HOL%20Registry-listed-blue)](https://hol.org/guard/plugins?claim=rubic2013%2Ffeweroc)
 [![Listed in awesome-ai-plugins](https://img.shields.io/badge/awesome--ai--plugins-listed-blue)](https://github.com/hashgraph-online/awesome-ai-plugins)
+[![Listed in awesome-coding-agents](https://img.shields.io/badge/awesome--coding--agents-listed-blue)](https://github.com/kailiu42/awesome-coding-agents)
 [![Listed in awesome-ai-coding-tools](https://img.shields.io/badge/awesome--ai--coding--tools-listed-blue)](https://github.com/launchapp-dev/awesome-ai-coding-tools)
 
 **Free for personal and commercial use · No telemetry · OpenCode V2**
@@ -19,9 +24,15 @@ opencode plugin add feweroc
 ```
 
 Run `/reload` if OpenCode is already open. Prefer a single file? [Download
-`feweroc.js` v1.5.5](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.5/feweroc.js),
+`feweroc.js` v1.5.6](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.6/feweroc.js),
 copy it to `.opencode/plugins/feweroc.js`, and `/reload`. Manual install and
 checksum steps are in [INSTALL.md](INSTALL.md).
+
+This repository also carries an example/auto-load copy at
+`.opencode/plugins/feweroc.js` (byte-identical to the release file) with a
+minimal `.opencode/opencode.jsonc`, so opening this repo in OpenCode loads
+FewerOC locally. If you clone the repo for development, delete or ignore that
+copy if you also use the npm install — run only one install method per profile.
 
 No account, no config file, no build step. OpenCode still needs whatever
 connectivity and provider credentials its configured model requires; FewerOC
@@ -29,8 +40,11 @@ itself makes no network calls.
 
 ## See it work
 
-Example from a fresh v1.5.5 live validation run — a medium Node project with a
-900-line test log and six model requests:
+![FewerOC terminal demo — install, reset, task, status (illustrative)](assets/demo.gif)
+
+Illustrative example from a v1.5.5 live validation run — a medium Node project
+with a 900-line test log and six model requests (v1.5.6 changes no optimization
+logic):
 
 ```text
 After /feweroc-reset                    After the task (/feweroc-status)
@@ -41,6 +55,10 @@ estimated tokens saved≈0                estimated tokens saved≈68,292
 
 `/feweroc-status` shows a local, same-request estimate of what FewerOC saved
 since your last reset. It takes one command to see your own number.
+
+![FewerOC status screenshot (illustrative example)](assets/screenshot-status.png)
+
+![FewerOC install screenshot](assets/screenshot-install.png)
 
 ## Why it works
 
@@ -63,7 +81,7 @@ Read this before relying on the numbers. Full detail is in
 [BENCHMARK.md](BENCHMARK.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
-- **Live-matrix build:** the 2,240-episode live matrix was measured on **v1.5.1** (`F8A8E4…`), not rerun on v1.5.5. v1.5.5 includes all changes since v1.5.1 and is verified by 62/62 tests, deterministic benchmark, and replay.
+- **Live-matrix build:** the 2,240-episode live matrix was measured on **v1.5.1** (`F8A8E4…`), not rerun on v1.5.6. v1.5.6 changes no optimization logic from v1.5.5 (version banner and packaging only) and is verified by 62/62 tests, deterministic benchmark, and replay.
 - **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
 - **Observed completion is not proven equivalent.** The −1.07 percentage-point difference is reported, not dismissed as sampling noise; no formal equivalence test was performed.
 - **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.
@@ -73,10 +91,24 @@ Read this before relying on the numbers. Full detail is in
 - **Interruption disclosed:** Nemotron material set 4 hit zero-token provider failures when credits were exhausted, and set 3 was contaminated at the end; sets 3–4 were rerun after funds were restored, sets 1–2 were kept. Interrupted batches were replaced, not trimmed, so no episodes were excluded from the final retained matrix. Available rerun markers and logs are in [benchmarks/data/v151/incident/](benchmarks/data/v151/incident/README.md).
 - **Security review is internal**, not independent; the evidence has not been independently reproduced by a third party.
 
-## What's new in v1.5.5
+## What's new in v1.5.6
+
+v1.5.6 is a **packaging release — no optimization-logic changes** from v1.5.5
+(only the artifact version banner changes):
+
+- **npm package:** [`feweroc`](https://www.npmjs.com/package/feweroc) 1.5.6
+  (install with `opencode plugin add feweroc`); the tarball's `feweroc.js` is
+  byte-identical to the GitHub release asset.
+- **In-repo OpenCode example:** `.opencode/plugins/feweroc.js` (byte-identical
+  auto-load copy) plus a minimal `.opencode/opencode.jsonc`.
+- **Launch assets:** logo, screenshots, terminal demo GIF, and social preview
+  under [`assets/`](assets/).
+- **Validation on v1.5.6:** **62/62 tests pass**; deterministic benchmark and
+  replay unchanged from v1.5.5 (same routing code). The 2,240-episode live
+  matrix was **not rerun**; it remains attributed to v1.5.1 (see Limits).
 
 v1.5.5 includes **all changes since v1.5.1**; v1.5.2–v1.5.4 were internal builds
-folded into this release.
+folded into that release:
 
 - **Large-context risk-floor fix:** the omission risk floor now scales with the
   mutable envelope being changed (3% for long sessions, 6% for sessions under 16
@@ -105,8 +137,8 @@ folded into this release.
 ## Live evidence (validated on the v1.5.1 build)
 
 **The 2,240-episode live matrix was measured on v1.5.1 (`F8A8E4…`), not rerun on
-v1.5.5.** v1.5.5 includes all changes since v1.5.1, not optimization logic or
-provider-call behavior.
+v1.5.6.** v1.5.6 changes no optimization logic from v1.5.5 (version banner and
+packaging only), and neither version makes provider calls.
 
 **2,240 live coding episodes** across two tested model families, two suites, and
 four independent sets per suite/model. **813,202,056 provider-reported tokens
@@ -150,8 +182,8 @@ verifiers are published in [repro/](repro/README.md) and
 [benchmarks/](benchmarks/). The experiments have not been independently
 reproduced by a third party.
 
-Artifact to verify: `feweroc.js` v1.5.5, 81,459 bytes, SHA-256
-`4E06B574412987384578EB1CB28DC5F16CB30FB1DC641F989421E251578504A9`.
+Artifact to verify: `feweroc.js` v1.5.6, 81,459 bytes, SHA-256
+`DA91F16E8282E66D44010E6D2B92F66009DEAE79DF640FB76CBA527C08DE2CAE`.
 
 ## Documentation
 

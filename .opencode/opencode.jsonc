@@ -1,0 +1,8 @@
+{
+  // Example project config for the FewerOC plugin bundled in this repo.
+  // The copy in .opencode/plugins/feweroc.js auto-loads for projects that
+  // contain this .opencode directory. To use the npm package instead in
+  // your own project, remove the local copy and add "feweroc" to the
+  // "plugins" list of your opencode.json, or run: opencode plugin add feweroc
+  "$schema": "https://opencode.ai/config.json"
+}

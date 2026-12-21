@@ -1,0 +1,45 @@
+{
+  "name": "feweroc",
+  "version": "1.5.6",
+  "description": "Token-economy plugin for OpenCode",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./feweroc.js",
+  "exports": {
+    ".": "./feweroc.js"
+  },
+  "files": [
+    "feweroc.js",
+    "LICENSE.txt",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode-plugin",
+    "opencode",
+    "opencode-v2",
+    "ai-coding-agent",
+    "ai-coding",
+    "token-optimization",
+    "context-management",
+    "context-compression",
+    "llm",
+    "developer-tools",
+    "proprietary-freeware"
+  ],
+  "author": "DanielStrandt (https://github.com/DanielStrandt)",
+  "homepage": "https://github.com/RUBRIC2013/FewerOC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RUBRIC2013/FewerOC.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RUBRIC2013/FewerOC/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

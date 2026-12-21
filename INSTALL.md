@@ -33,6 +33,13 @@ Then run `/reload` in OpenCode (or start a new session). If OpenCode is already 
 
 Only install one copy of FewerOC per profile/session; do not keep both a package install and a manual file copy active together.
 
+> **Repository example:** this GitHub repository carries the same file at
+> `.opencode/plugins/feweroc.js` (byte-identical to the release asset) with a
+> minimal `.opencode/opencode.jsonc`. Opening a clone of this repo in OpenCode
+> therefore loads FewerOC locally — convenient for trying it, but clone users
+> should not also run `opencode plugin add feweroc` in the same profile
+> without removing the local copy.
+
 ## Verify the download
 
 Compare the file's SHA-256 against `SHA256SUMS.txt`:
@@ -59,9 +66,11 @@ nothing. v1.5.2 fixed that (`providerExecuted === true` or non-null `native`
 metadata is the protection trigger); v1.5.3 fixed status/reset accounting so
 `/feweroc-reset` starts at zero and status report prompts do not add counters;
 v1.5.5 fixes large-context deadline rejections (faster estimator, 1,500 ms
-cooperative budget, completed gate results applied). Confirm the new file's
-first line starts with `/*! FewerOC 1.5.5` and its SHA-256 matches
-`SHA256SUMS.txt` / `release/MANIFEST.json`.
+cooperative budget, completed gate results applied) and the large-context
+risk floor; v1.5.6 is a packaging release (npm package `feweroc`, in-repo
+`.opencode/` example, launch assets) with **no optimization-logic changes**
+from v1.5.5. Confirm the new file's first line starts with `/*! FewerOC 1.5.6`
+and its SHA-256 matches `SHA256SUMS.txt` / `release/MANIFEST.json`.
 
 There is no migration step. Local counters continue from their previous values.
 Recovery artifacts created by older versions may be unavailable under the

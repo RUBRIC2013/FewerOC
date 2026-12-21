@@ -1,18 +1,27 @@
 {
   "product": "FewerOC",
   "category": "Automated token-economy engine for OpenCode",
-  "version": "1.5.5",
-  "releaseDate": "2026-12-18",
+  "version": "1.5.6",
+  "releaseDate": "2026-12-21",
   "distributionModel": "Proprietary freeware",
   "license": "FewerOC Proprietary Freeware License (see LICENSE.txt); sole license, no prior public grant",
   "artifact": {
     "file": "feweroc.js",
     "sizeBytes": 81459,
-    "sha256": "4E06B574412987384578EB1CB28DC5F16CB30FB1DC641F989421E251578504A9",
+    "sha256": "DA91F16E8282E66D44010E6D2B92F66009DEAE79DF640FB76CBA527C08DE2CAE",
     "format": "ESM JavaScript, single file",
     "runtimeImports": ["node:fs/promises", "node:path", "node:crypto"],
     "minified": false,
     "sourceMaps": false
+  },
+  "npmPackage": {
+    "name": "feweroc",
+    "version": "1.5.6",
+    "license": "SEE LICENSE IN LICENSE.txt",
+    "entry": "feweroc.js",
+    "files": ["feweroc.js", "LICENSE.txt", "README.md"],
+    "runtimeDependencies": [],
+    "note": "Root package.json in this repository; install via `opencode plugin add feweroc`. The tarball feweroc.js is byte-identical to the GitHub release asset (same SHA-256 as artifact above). Proprietary freeware - publishing by the copyright holder does not relicense the project."
   },
   "buildProvenance": {
     "historicalEvidenceBuild": {
@@ -24,11 +33,11 @@
       "version": "1.5.1",
       "sizeBytes": 78246,
       "sha256": "F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81",
-      "note": "The 2,240-episode live matrix was measured on this build. v1.5.5 (including the unpublished v1.5.2/v1.5.3 changes) was not rerun through the live matrix; live-matrix evidence remains attributed to this artifact."
+      "note": "The 2,240-episode live matrix was measured on this build. v1.5.6 (including v1.5.5 and the unpublished v1.5.2/v1.5.3 changes) was not rerun through the live matrix; live-matrix evidence remains attributed to this artifact. v1.5.6 changes no optimization logic from v1.5.5 (version banner and packaging only)."
     },
     "unpublishedBuilds": {
       "versions": ["1.5.2", "1.5.3", "1.5.4"],
-      "note": "Not published separately; their provider-metadata protection, status/reset, and large-context deadline/estimator fixes are included in v1.5.5."
+      "note": "Not published separately; their provider-metadata protection, status/reset, and large-context deadline/estimator fixes are included in v1.5.5 and carried unchanged into v1.5.6."
     },
     "finalArtifactChanges": [
       "v1.5.0: recovery authorization bound to host session and project; aggregate memory limits; durable retention bounds; path containment; fidelity fixes",
@@ -37,6 +46,7 @@
       "v1.5.3: status/reset report prompts routed with a throwaway stats copy and excluded from counters; reset persists zero via serialized writes; status summary reports savings percentage, average per optimized request, top contributors, and shared-counter scope",
       "v1.5.4: value-equivalent manual-scanner token estimator; cooperative candidate-generation budget 1,500 ms; completed gate results applied instead of rejected by post-gate deadline; statusLine line scan",
       "v1.5.5: omission risk floor scaled to mutable envelope (3% long sessions, 6% under 16 spans) instead of whole request; fixes all-below_threshold rejections on huge contexts with small compressible tool output",
+      "v1.5.6: packaging only - root package.json for the identical npm package (feweroc@1.5.6), in-repo .opencode/plugins/feweroc.js example copy, launch assets; version banner 1.5.5 -> 1.5.6; no optimization-logic changes",
       "Embedded license notice in artifact header"
     ],
     "verificationOnFinalArtifact": {
@@ -46,7 +56,7 @@
       "metadataProtectionRegression": "providerMetadata-only local results admitted; providerExecuted=true and native metadata protected; cache hints protected",
       "statusResetRegression": "status/reset report prompts excluded from counters; immediate status after reset reports zero; reset persists zero through serialized writes",
       "largeContextRegression": "large rewrite context admitted under the cooperative budget; post-gate deadline no longer discards completed work; estimator equivalence verified on 5,057 sample texts",
-      "behaviorComparison": "v1.5.2 deterministic replay differs from v1.5.1 only by newly eligible spans: total plugin estimate 1,209,349 vs 1,209,354 (existing-long +1, log-heavy -6 estimated tokens); v1.5.4 estimator rewrite is value-equivalent and routing behavior is unchanged from v1.5.2; v1.5.4 deadline change affects large-context admission timing; v1.5.5 changes only the omission risk-floor denominator (mutable envelope instead of whole request). 0 request-growth violations."
+      "behaviorComparison": "v1.5.2 deterministic replay differs from v1.5.1 only by newly eligible spans: total plugin estimate 1,209,349 vs 1,209,354 (existing-long +1, log-heavy -6 estimated tokens); v1.5.4 estimator rewrite is value-equivalent and routing behavior is unchanged from v1.5.2; v1.5.4 deadline change affects large-context admission timing; v1.5.5 changes only the omission risk-floor denominator (mutable envelope instead of whole request); v1.5.6 changes only the version banner and adds packaging (root package.json, in-repo .opencode example), with no optimization-logic changes from v1.5.5. 0 request-growth violations."
     }
   },
   "validatedEnvironment": {
@@ -84,7 +94,7 @@
       }
     },
     "deterministicBenchmark": { "scenarios": 7, "estimatedSavingsPct": 60.49, "requestGrowthViolations": 0, "baseEstTokens": 3060657, "pluginEstTokens": 1209349, "capturedBytesBase": 8749055, "capturedBytesPlugin": 3717183, "capturedBytesReductionPct": 57.51, "replayBytesReductionPct": 57.6 },
-    "unitTests": 61
+    "unitTests": 62
   },
   "build": {
     "command": "npm run build:dist",

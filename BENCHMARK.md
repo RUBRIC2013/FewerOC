@@ -2,11 +2,12 @@
 
 > **Build attribution:** the 2,240-episode live matrix below was measured on
 > **v1.5.1** (`feweroc.js`, 78,246 bytes, SHA-256 `F8A8E4…`). It was not rerun
-> on v1.5.5. v1.5.5 includes all changes since v1.5.1: the v1.5.2 tool-result
+> on v1.5.6. v1.5.5 includes all changes since v1.5.1: the v1.5.2 tool-result
 > protection fix, v1.5.3 status/reset fixes, and v1.5.5 large-context deadline
-> and estimator performance fixes (v1.5.2/v1.5.3 unpublished separately).
-> v1.5.5 was verified with 62/62 unit/integration tests, deterministic
-> benchmark/replay, and black-box replay.
+> and estimator performance fixes (v1.5.2/v1.5.3 unpublished separately);
+> v1.5.6 changes no optimization logic from v1.5.5 (version banner and
+> packaging only). Both were verified with 62/62 unit/integration tests,
+> deterministic benchmark/replay, and black-box replay.
 
 All live-matrix figures below were recomputed from the raw v1.5.1 episode
 records shipped in [`benchmarks/data/v151/`](benchmarks/data/v151/) using
@@ -27,7 +28,7 @@ paired outcomes, and median/mean execution times.
 | Measurement | Provider-reported `step_finish` token totals per episode |
 | Verification | Functional verification executed after each run (project tests or injected greenfield acceptance tests; records pass/fail, not every episode passed) |
 | Live-matrix artifact | v1.5.1 `feweroc.js`, SHA-256 `F8A8E4…` (78,246 bytes) |
-| Current release artifact | v1.5.5 `feweroc.js`, SHA-256 `4E06B574…` (81,459 bytes); protection/status/deadline fixes, not live-matrix rerun |
+| Current release artifact | v1.5.6 `feweroc.js`, SHA-256 `DA91F16E…` (81,459 bytes); protection/status/deadline fixes carried from v1.5.5, packaging-only change, not live-matrix rerun |
 
 ## Matrix
 

@@ -1,16 +1,44 @@
-# FewerOC 1.5.5 — release notes
+# FewerOC 1.5.6 — release notes
 
 **Proprietary freeware — free for personal and commercial use.**
 
-This release includes **all changes since v1.5.1**: the v1.5.2 provider-metadata
+This is a **packaging release**: it changes **no optimization logic** from
+v1.5.5 (only the artifact version banner). It adds the npm package and an
+in-repo OpenCode example so FewerOC now installs with one command:
+
+```sh
+opencode plugin add feweroc
+```
+
+v1.5.5 included **all changes since v1.5.1**: the v1.5.2 provider-metadata
 protection fix, v1.5.3 status/reset fixes, v1.5.4 large-context deadline and
 estimator performance fixes, and the v1.5.5 risk-floor fix. v1.5.2–v1.5.4 were
-internal builds folded into this release.
+internal builds folded into v1.5.5.
 
 - Artifact: `feweroc.js`, **81,459 bytes**
-- SHA-256: `4E06B574412987384578EB1CB28DC5F16CB30FB1DC641F989421E251578504A9`
+- SHA-256: `DA91F16E8282E66D44010E6D2B92F66009DEAE79DF640FB76CBA527C08DE2CAE`
+- npm: [`feweroc@1.5.6`](https://www.npmjs.com/package/feweroc) — the tarball's
+  `feweroc.js` is byte-identical to this release asset (same SHA-256).
 
-## What changed
+## What changed in v1.5.6
+
+- **npm package (root `package.json`):** name `feweroc`, version `1.5.6`,
+  license `SEE LICENSE IN LICENSE.txt` (proprietary freeware; not open
+  source), `main`/`exports` pointing at `feweroc.js`, `files` limited to the
+  plugin entry, `LICENSE.txt`, and `README.md`, keywords including
+  `opencode-plugin`, repository/homepage/bugs pointing at this GitHub repo,
+  zero runtime dependencies. Install with `opencode plugin add feweroc` or by
+  adding `"feweroc"` to `plugins` in `opencode.json`.
+- **In-repo OpenCode example:** `.opencode/plugins/feweroc.js` (byte-identical
+  auto-load copy of the release file) and a minimal `.opencode/opencode.jsonc`.
+  Opening a clone of this repository in OpenCode loads FewerOC locally; do not
+  combine it with an npm install in the same profile.
+- **Launch assets** under `assets/`: 512×512 logo, install/status screenshots,
+  a 20-second terminal demo GIF, and the 1280×640 social preview source.
+- **Version banner only:** `/*! FewerOC 1.5.6 …` — routing, admission, and
+  provider-call behavior are unchanged from v1.5.5.
+
+## Carried forward from v1.5.5 (unchanged in v1.5.6)
 
 - **Large-context risk-floor fix (v1.5.5):** the omission risk floor now scales
   with the mutable envelope being changed (3% for sessions ≥16 spans, 6% for
@@ -24,8 +52,6 @@ internal builds folded into this release.
   cooperative candidate-generation budget is now **1,500 ms** (was 400 ms).
   Once the whole-request admission gate has been computed, the request is
   applied instead of being discarded for exceeding the deadline after the gate.
-  This fixes large rewrite sessions where every request was rejected by
-  `deadline`.
 - Optimized `statusLine` to scan lines rather than run a whole-text `.*` regex.
 - **Status/reset fixes (v1.5.3):** `/feweroc-reset` starts at zero and stays at
   zero until real requests arrive; status/reset report prompts are routed with a
@@ -34,26 +60,24 @@ internal builds folded into this release.
   tokens saved and percent of baseline on optimized requests, average saved per
   optimized request, baseline/committed estimates, top span contributors,
   rejection reasons, and shared-counter/local-estimate notes.
-- **Provider-metadata protection fix (unpublished v1.5.2 build; included here):**
-  local tool results carrying `providerMetadata` are eligible again;
+- **Provider-metadata protection fix (unpublished v1.5.2 build; included since
+  v1.5.5):** local tool results carrying `providerMetadata` are eligible again;
   provider-owned results are protected by `providerExecuted === true` or
   non-null `native` metadata. Cache hints, opaque media/file content, non-string
   errors, and unknown result types remain protected.
-- Version/banner updated to 1.5.5; banner encoding is UTF-8.
 
-## Validation on v1.5.5
+## Validation on v1.5.6
 
-- Unit/integration tests: **62/62 pass**, including a large-rewrite context
-  regression test under the cooperative budget.
+- Unit/integration tests: **62/62 pass** (identical routing code to v1.5.5;
+  banner-only artifact change).
 - Deterministic benchmark: **60.49%** estimated reduction, **7 scenarios**,
-  **0** observed request-growth violations under the stated estimator
-  (estimator output is value-equivalent).
+  **0** observed request-growth violations under the stated estimator.
 - Black-box replay: **57.6%** serialized-byte reduction (8,733,255 → 3,701,383).
 
 ## Live validation evidence (v1.5.1 build)
 
-The 2,240-episode live matrix was **not rerun for v1.5.5**. Those results belong
-to the v1.5.1 build (`feweroc.js`, 78,246 bytes, SHA-256
+The 2,240-episode live matrix was **not rerun for v1.5.6** (nor for v1.5.5).
+Those results belong to the v1.5.1 build (`feweroc.js`, 78,246 bytes, SHA-256
 `F8A8E4BA53B0A22FBB7FE0EF0403D1A219E95017AC0196E9E1FCEE930013FD81`):
 
 - Total tokens measured: **813,202,056** (505,956,460 base → 307,245,596 plugin; 198,710,864 saved).
@@ -68,7 +92,7 @@ to the v1.5.1 build (`feweroc.js`, 78,246 bytes, SHA-256
 
 ## Scope and known limitations
 
-- Live matrix: two models, **one provider (DeepInfra)**, **one OS (Windows 11)**, OpenCode v2.5.1. v1.5.5 was not rerun through the live matrix.
+- Live matrix: two models, **one provider (DeepInfra)**, **one OS (Windows 11)**, OpenCode v2.5.1. v1.5.6 was not rerun through the live matrix.
 - **No head-to-head competitor benchmark**; comparisons are against native OpenCode only. See `COMPETITIVE.md`.
 - Greenfield XL remains unreliable for Nemotron; some general-suite small-task categories are negative.
 - Admission is estimator-based, not a provider-tokenizer proof. Whole-task token or cost reductions are not guaranteed. Status figures are conservative same-request estimates, not provider-reported counts.
@@ -86,10 +110,13 @@ legal certification is claimed.
 
 ## Upgrading
 
-Remove any old `feweroc.ts` file from `.opencode/plugins/` (project and global
-folders), replace old `feweroc.js` with the v1.5.5 file, and run `/reload`. Do not
-leave both files installed. Old pre-1.5 builds could treat mere
-`providerMetadata` presence as protection and admit nothing.
+Recommended: `opencode plugin add feweroc`, then `/reload` — or remove any old
+manual copy first. For a manual install, remove any old `feweroc.ts` file from
+`.opencode/plugins/` (project and global folders), replace old `feweroc.js`
+with the v1.5.6 file, and run `/reload`. Do not leave both files installed, and
+do not combine an npm install with a manual file copy in the same profile. Old
+pre-1.5 builds could treat mere `providerMetadata` presence as protection and
+admit nothing.
 
 Recovery artifacts created by older versions may be unavailable under the
 current session/project authorization and retention rules (session/project

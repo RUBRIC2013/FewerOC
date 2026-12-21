@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.6 — npm package and in-repo OpenCode example (packaging release)
+
+- **No optimization-logic changes** from v1.5.5. The only runtime-artifact
+  change is the version banner (1.5.5 → 1.5.6).
+- Added a root `package.json` publishing FewerOC as the npm package
+  [`feweroc`](https://www.npmjs.com/package/feweroc) (`opencode plugin add feweroc`);
+  proprietary freeware license referenced as `SEE LICENSE IN LICENSE.txt`; zero
+  runtime dependencies. The npm tarball's `feweroc.js` is byte-identical to the
+  GitHub release asset.
+- Added an in-repo OpenCode example: `.opencode/plugins/feweroc.js`
+  (byte-identical auto-load copy) and a minimal `.opencode/opencode.jsonc`.
+- Added launch assets under `assets/`: 512×512 logo, install/status
+  screenshots, a 20-second terminal demo GIF, and the 1280×640 social preview
+  source image.
+- Tests: **62/62 pass** on the v1.5.6 build; deterministic benchmark and replay
+  unchanged from v1.5.5 (60.49%, 7 scenarios, 0 request-growth violations;
+  replay 57.6% serialized-byte reduction).
+- Live matrix remains attributed to v1.5.1 (`F8A8E4…`); not rerun for v1.5.6.
+
 ## 1.5.5 — risk-floor fix for large contexts (includes all changes since 1.5.1)
 
 - Fixed the omission risk floor: it now scales with the mutable envelope being
