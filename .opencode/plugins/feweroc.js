@@ -1,4 +1,4 @@
-/*! FewerOC 1.5.6 | FewerOC Proprietary Freeware — Free for personal and commercial use.
+/*! FewerOC 1.5.7 | FewerOC Proprietary Freeware — Free for personal and commercial use.
  * Not open source. Full terms: LICENSE.txt in this release (or the project's Releases page).
  * Redistribution, resale, sublicensing, and competing-product incorporation are restricted.
  * Provided "AS IS", without warranty. All rights not expressly granted are reserved. */

@@ -26,7 +26,10 @@ The 2,240-episode live matrix was not rerun after v1.5.1; those numbers belong
 to the v1.5.1 build. v1.5.5 passes 62/62 tests, the deterministic benchmark
 (60.49%), and black-box replay (57.6% byte reduction). v1.5.6 changes no
 optimization logic (version banner and packaging: npm package, in-repo
-`.opencode/` example, launch assets) and likewise passes 62/62 tests.
+`.opencode/` example, launch assets) and likewise passes 62/62 tests. v1.5.7
+is a packaging and metadata release (repository moved to RUBRIC2013/FewerOC and
+npm metadata refreshed) with no optimization-logic changes from v1.5.6 and
+likewise passes 62/62 tests.
 
 **Why were all my requests rejected as `below_threshold`?**
 `below_threshold` means candidates were formed but the certified gain did not
@@ -47,11 +50,11 @@ candidate generation itself did not finish within 1,500 ms.
 
 **I upgraded from an old build and still see zero admissions. What should I check?**
 Remove old `feweroc.ts` files from `.opencode/plugins/` (project and global) and
-make sure only v1.5.6 `feweroc.js` is installed (via the npm package or a
+make sure only v1.5.7 `feweroc.js` is installed (via the npm package or a
 single manual copy — not both, and not the repo's `.opencode/` example copy on
 top of an npm install). Pre-1.5 builds used a different filename and could
 treat metadata key presence as protection. Confirm the first line starts with
-`/*! FewerOC 1.5.6` and the SHA-256 matches `SHA256SUMS.txt`.
+`/*! FewerOC 1.5.7` and the SHA-256 matches `SHA256SUMS.txt`.
 
 **Why did `/feweroc-status` show a large number right after `/feweroc-reset`?**
 Before v1.5.3, the reset command's own report prompt re-entered the context hook
@@ -178,8 +181,8 @@ the npm install) or remove the file (manual install), then `/reload`.
 Nothing. Free for personal and commercial use.
 
 **Which OpenCode version?**
-Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.6 is the current release
-(packaging-only change from v1.5.5, which carried the compatibility,
+Live-validated on v2.5.1 (v1.5.1 matrix); v1.5.7 is the current release
+(packaging/metadata-only change from v1.5.6, which carried the compatibility,
 status-accounting, and large-context fixes) tested against the same OpenCode
 plugin schema. v2.5+ is expected but unverified; future versions are not claimed.
 

@@ -24,7 +24,7 @@ opencode plugin add feweroc
 ```
 
 Run `/reload` if OpenCode is already open. Prefer a single file? [Download
-`feweroc.js` v1.5.6](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.6/feweroc.js),
+`feweroc.js` v1.5.7](https://github.com/RUBRIC2013/FewerOC/releases/download/v1.5.7/feweroc.js),
 copy it to `.opencode/plugins/feweroc.js`, and `/reload`. Manual install and
 checksum steps are in [INSTALL.md](INSTALL.md).
 
@@ -43,7 +43,7 @@ itself makes no network calls.
 ![FewerOC terminal demo — install, reset, task, status (illustrative)](assets/demo.gif)
 
 Illustrative example from a v1.5.5 live validation run — a medium Node project
-with a 900-line test log and six model requests (v1.5.6 changes no optimization
+with a 900-line test log and six model requests (v1.5.7 changes no optimization
 logic):
 
 ```text
@@ -81,7 +81,7 @@ Read this before relying on the numbers. Full detail is in
 [BENCHMARK.md](BENCHMARK.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Two models, one provider (DeepInfra), one OS (Windows 11), OpenCode v2.5.1.** Other providers, operating systems, and models are unverified.
-- **Live-matrix build:** the 2,240-episode live matrix was measured on **v1.5.1** (`F8A8E4…`), not rerun on v1.5.6. v1.5.6 changes no optimization logic from v1.5.5 (version banner and packaging only) and is verified by 62/62 tests, deterministic benchmark, and replay.
+- **Live-matrix build:** the 2,240-episode live matrix was measured on **v1.5.1** (`F8A8E4…`), not rerun on v1.5.7. v1.5.7 changes no optimization logic from v1.5.6 (version banner, repository links, and npm metadata only) and is verified by 62/62 tests, deterministic benchmark, and replay.
 - **No head-to-head competitor benchmark.** Comparisons are against native OpenCode only; no superiority claim is made. See [COMPETITIVE.md](COMPETITIVE.md).
 - **Observed completion is not proven equivalent.** The −1.07 percentage-point difference is reported, not dismissed as sampling noise; no formal equivalence test was performed.
 - **Wall time:** median 14,672 → 14,708 ms (+0.25%); mean 29,815 → 32,367 ms (+8.56%). No speed improvement is claimed.
@@ -90,6 +90,30 @@ Read this before relying on the numbers. Full detail is in
 - **Small tasks can be intentionally untouched**; some general-suite small-task categories are negative, and Greenfield XL is unreliable for Nemotron.
 - **Interruption disclosed:** Nemotron material set 4 hit zero-token provider failures when credits were exhausted, and set 3 was contaminated at the end; sets 3–4 were rerun after funds were restored, sets 1–2 were kept. Interrupted batches were replaced, not trimmed, so no episodes were excluded from the final retained matrix. Available rerun markers and logs are in [benchmarks/data/v151/incident/](benchmarks/data/v151/incident/README.md).
 - **Security review is internal**, not independent; the evidence has not been independently reproduced by a third party.
+
+## What's new in v1.5.7
+
+v1.5.7 is a **packaging and repository-metadata release — no
+optimization-logic changes** from v1.5.6 (only the artifact version banner
+changes):
+
+- **Repository moved to [`RUBRIC2013/FewerOC`](https://github.com/RUBRIC2013/FewerOC):**
+  README links, release downloads, the HOL Registry claim link, and
+  `package.json` (`homepage`, `repository`, `bugs`) now point to the new
+  repository. The full version history (v1.5.0 → v1.5.7) and release assets
+  live there.
+- **npm metadata refresh:** [`feweroc`](https://www.npmjs.com/package/feweroc)
+  now at **1.5.7** with the same 4-file tarball (`feweroc.js`, `LICENSE.txt`,
+  `README.md`, `package.json`), updated repository/homepage/bugs links, and
+  `feweroc.js` byte-identical to the v1.5.7 GitHub release asset. The existing
+  package name and install command (`opencode plugin add feweroc`) are
+  unchanged — no new package name was created.
+- **Validation on v1.5.7:** **62/62 tests pass**; deterministic benchmark and
+  replay unchanged from v1.5.6 (same routing code). The 2,240-episode live
+  matrix was **not rerun**; it remains attributed to v1.5.1 (see Limits).
+- **Author credit:** the `package.json` `author` field still credits
+  `DanielStrandt`; the `LICENSE.txt` is unchanged (proprietary freeware, free for
+  personal and commercial use).
 
 ## What's new in v1.5.6
 
@@ -137,8 +161,9 @@ folded into that release:
 ## Live evidence (validated on the v1.5.1 build)
 
 **The 2,240-episode live matrix was measured on v1.5.1 (`F8A8E4…`), not rerun on
-v1.5.6.** v1.5.6 changes no optimization logic from v1.5.5 (version banner and
-packaging only), and neither version makes provider calls.
+v1.5.7.** v1.5.7 changes no optimization logic from v1.5.6 (version banner,
+repository links, and npm metadata only), and none of these versions makes
+provider calls.
 
 **2,240 live coding episodes** across two tested model families, two suites, and
 four independent sets per suite/model. **813,202,056 provider-reported tokens
@@ -182,8 +207,8 @@ verifiers are published in [repro/](repro/README.md) and
 [benchmarks/](benchmarks/). The experiments have not been independently
 reproduced by a third party.
 
-Artifact to verify: `feweroc.js` v1.5.6, 81,459 bytes, SHA-256
-`DA91F16E8282E66D44010E6D2B92F66009DEAE79DF640FB76CBA527C08DE2CAE`.
+Artifact to verify: `feweroc.js` v1.5.7, 81,459 bytes, SHA-256
+`2500FCFFDF8AC475EFDB47AA4A77B56AC402885E1A8F4E5698293FC8AC9F3BDD`.
 
 ## Documentation
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.7 — repository move to RUBRIC2013/FewerOC and npm metadata refresh (packaging release)
+
+- **No optimization-logic changes** from v1.5.6. The only runtime-artifact
+  change is the version banner (1.5.6 → 1.5.7).
+- Repository moved to [`RUBRIC2013/FewerOC`](https://github.com/RUBRIC2013/FewerOC):
+  README links, release downloads, the HOL Registry claim link, and
+  `package.json` `homepage`/`repository`/`bugs` now point to the new repository.
+- npm package [`feweroc`](https://www.npmjs.com/package/feweroc) republished as
+  **1.5.7** (same package name and `opencode plugin add feweroc` install
+  command; no new package name) with updated repository metadata. The npm
+  tarball's `feweroc.js` is byte-identical to the GitHub v1.5.7 release asset.
+- Tests: **62/62 pass** on the v1.5.7 build; deterministic benchmark and replay
+  unchanged from v1.5.6 (60.49%, 7 scenarios, 0 request-growth violations;
+  replay 57.6% serialized-byte reduction).
+- Live matrix remains attributed to v1.5.1 (`F8A8E4…`); not rerun for v1.5.7.
+- `LICENSE.txt` unchanged (proprietary freeware, free for personal and
+  commercial use; not open source). `package.json` `author` still credits
+  DanielStrandt.
+
 ## 1.5.6 — npm package and in-repo OpenCode example (packaging release)
 
 - **No optimization-logic changes** from v1.5.5. The only runtime-artifact

@@ -68,9 +68,12 @@ metadata is the protection trigger); v1.5.3 fixed status/reset accounting so
 v1.5.5 fixes large-context deadline rejections (faster estimator, 1,500 ms
 cooperative budget, completed gate results applied) and the large-context
 risk floor; v1.5.6 is a packaging release (npm package `feweroc`, in-repo
-`.opencode/` example, launch assets) with **no optimization-logic changes**
-from v1.5.5. Confirm the new file's first line starts with `/*! FewerOC 1.5.6`
-and its SHA-256 matches `SHA256SUMS.txt` / `release/MANIFEST.json`.
+`.opencode/` example, launch assets); v1.5.7 is a packaging and
+repository-metadata release (repository moved to
+[`RUBRIC2013/FewerOC`](https://github.com/RUBRIC2013/FewerOC) and npm metadata
+refreshed), with **no optimization-logic changes** from v1.5.6. Confirm the new
+file's first line starts with `/*! FewerOC 1.5.7` and its SHA-256 matches
+`SHA256SUMS.txt` / `release/MANIFEST.json`.
 
 There is no migration step. Local counters continue from their previous values.
 Recovery artifacts created by older versions may be unavailable under the
