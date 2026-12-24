@@ -14,6 +14,7 @@ auxiliary model calls.
 [![Listed in awesome-ai-plugins](https://img.shields.io/badge/awesome--ai--plugins-listed-blue)](https://github.com/hashgraph-online/awesome-ai-plugins)
 [![Listed in awesome-coding-agents](https://img.shields.io/badge/awesome--coding--agents-listed-blue)](https://github.com/kailiu42/awesome-coding-agents)
 [![Listed in awesome-ai-coding-tools](https://img.shields.io/badge/awesome--ai--coding--tools-listed-blue)](https://github.com/launchapp-dev/awesome-ai-coding-tools)
+[![Listed in ToolIndex](https://toolindex.org/badges/feweroc.svg)](https://toolindex.org/tools/feweroc/)
 
 **Free for personal and commercial use · No telemetry · OpenCode V2**
 
