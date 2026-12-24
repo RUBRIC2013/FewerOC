@@ -10,7 +10,7 @@ auxiliary model calls.
 [![Free for personal and commercial use](https://img.shields.io/badge/license-proprietary%20freeware-blue)](LICENSE.txt)
 [![npm](https://img.shields.io/npm/v/feweroc)](https://www.npmjs.com/package/feweroc)
 [![OpenCode v2.5.1 validated](https://img.shields.io/badge/OpenCode-v2.5.1%20validated-brightgreen)](BENCHMARK.md)
-[![Listed in HOL Registry](https://img.shields.io/badge/HOL%20Registry-listed-blue)](https://hol.org/guard/plugins?claim=rubic2013%2Ffeweroc)
+[![Listed in HOL Registry](https://img.shields.io/badge/HOL%20Registry-listed-blue)](https://hol.org/guard/plugins?claim=rubric2013%2Ffeweroc)
 [![Listed in awesome-ai-plugins](https://img.shields.io/badge/awesome--ai--plugins-listed-blue)](https://github.com/hashgraph-online/awesome-ai-plugins)
 [![Listed in awesome-coding-agents](https://img.shields.io/badge/awesome--coding--agents-listed-blue)](https://github.com/kailiu42/awesome-coding-agents)
 [![Listed in awesome-ai-coding-tools](https://img.shields.io/badge/awesome--ai--coding--tools-listed-blue)](https://github.com/launchapp-dev/awesome-ai-coding-tools)
