@@ -63,6 +63,15 @@ of clusters is small.
 - Median paired-episode savings (both arms verified, matched by project + repetition + set tag): **19.9% / 10.4%** (DeepSeek material / general); **44.4% / 16.8%** (Nemotron material / general).
 - Unweighted mean category savings: 20.2% / 12.2% (DeepSeek); 32.8% / 11.6% (Nemotron).
 
+**Token accounting (what 39.3% counts).** Pooled savings counts every
+provider-reported token at full weight: input, cache reads, cache writes (zero
+here), and output. Baseline cache reads were 402,731,200 of 505,956,460 tokens
+(79.6%); plugin cache reads were 215,907,728 of 307,245,596 (70.3%). Excluding
+cache reads, non-cached tokens were 103,225,260 baseline vs 91,347,868 plugin
+(11.5% reduction). Cache-read tokens themselves fell 46.4%. Estimated API cost
+uses recorded cache-read prices and fell 34.02% (see Operational and cost
+figures), so token and cost percentages differ.
+
 ## Per-category results
 
 See [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md) for all 18

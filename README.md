@@ -170,7 +170,7 @@ provider calls.
 four independent sets per suite/model. **813,202,056 provider-reported tokens
 measured.** Each episode underwent functional verification.
 
-- **39.3% pooled token savings** — token-weighted across all tests; 95% CI 30.0–45.4%
+- **39.3% pooled token savings** — token-weighted reduction in provider-reported tokens across all tests, counting cache reads at full weight (cache reads were 79.6% of baseline tokens); 95% CI 30.0–45.4%. Excluding cache reads, non-cached tokens fell 11.5% (see below).
 - **34.0% lower estimated API cost** — $17.14 → $11.31 at recorded list prices (not invoices)
 - **33.3% lower estimated cost per successful task** — $0.01605 → $0.01071, including unsuccessful attempts
 - **Completion:** 1,056/1,120 plugin (94.3%) vs 1,068/1,120 baseline (95.4%); observed difference −1.07 percentage points (not an equivalence claim)
@@ -186,6 +186,14 @@ The 39.3% figure is token-weighted and influenced by Nemotron's larger baseline
 token consumption. Quote the per-model range (29.2%–42.1%) when naming a model.
 Some general-suite small-task categories are negative, and Greenfield XL is
 unreliable for Nemotron. Full tables: [benchmarks/RESULTS-v151.md](benchmarks/RESULTS-v151.md).
+
+**What the 39.3% counts.** It is the reduction across all provider-reported
+tokens (input + cache reads + cache writes + output), with cache reads weighted
+the same as uncached input. Baseline cache reads were 402,731,200 of
+505,956,460 tokens (79.6%). Excluding cache reads, non-cached tokens were
+103,225,260 baseline vs 91,347,868 with FewerOC — an 11.5% reduction. Cost
+estimates use the recorded cache-read prices and fell 34.0% overall, so token
+and cost percentages are not interchangeable.
 
 ## Status and reset commands
 

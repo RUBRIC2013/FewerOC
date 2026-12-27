@@ -153,7 +153,10 @@ The deterministic benchmark compresses fixed request streams where the same
 bloated history repeats verbatim. Live whole-task totals include model step
 variance, output tokens, and tasks with little compressible material. DeepSeek
 V4 Flash combined 29.2%, Nemotron 3.5 Lightning combined 42.1%, all-tests
-token-weighted 39.3%. Both figures are reported with their method.
+token-weighted 39.3%. The 39.3% counts cache reads at full weight (79.6% of
+baseline tokens); excluding cache reads, non-cached tokens fell 11.5%, and
+estimated API cost at recorded prices fell 34.0%. Both figures are reported
+with their method.
 
 **Is completion proven equivalent?**
 No. Observed completion was 1,056/1,120 plugin (94.3%) vs 1,068/1,120 baseline
